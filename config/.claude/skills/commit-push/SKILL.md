@@ -19,7 +19,7 @@ disable-model-invocation: true
 7. リモートリポジトリへプッシュ
 8. PRの確認と作成
    - `gh pr view` でPRが存在するか確認
-   - PRがなければ `gh pr create` で作成（pr-body スキルのフォーマットに従う）
+   - PRがなければ `gh pr create` で作成（後述の「PR作成時のフォーマット」に従う）
 
 ## Conventional Commits形式
 
