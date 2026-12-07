@@ -2,7 +2,8 @@
   "accentColor": "",
   "theme": "moonstone",
   "enabledCssSnippets": [
-    "customLineWidth"
+    "customLineWidth",
+    "hideArchive"
   ],
   "cssTheme": "Things",
   "showRibbon": true
