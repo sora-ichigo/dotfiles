@@ -1,0 +1,38 @@
+{
+  "trigger_auto_manual": "Manual",
+  "use_regex_to_check_for_tags": false,
+  "statusBar_trigger_indicator": true,
+  "folder_tag_pattern": [
+    {
+      "folder": "05_books",
+      "tag": "#books",
+      "pattern": ""
+    },
+    {
+      "folder": "06_monthly_results",
+      "tag": "#monthly_result",
+      "pattern": ""
+    },
+    {
+      "folder": "08_blog",
+      "tag": "#blog",
+      "pattern": ""
+    },
+    {
+      "folder": "101_inbox",
+      "tag": "#fleeting",
+      "pattern": ""
+    },
+    {
+      "folder": "102_zettels",
+      "tag": "#zettel",
+      "pattern": ""
+    }
+  ],
+  "use_regex_to_check_for_excluded_folder": false,
+  "excluded_folder": [
+    {
+      "folder": "02_templates"
+    }
+  ]
+}
