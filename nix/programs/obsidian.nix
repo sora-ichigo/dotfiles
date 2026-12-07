@@ -11,7 +11,6 @@ let
     "appearance.json"
     "community-plugins.json"
     "core-plugins.json"
-    "app.json"
     "types.json"
     "page-preview.json"
     "backlink.json"
