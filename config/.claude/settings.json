@@ -7,7 +7,6 @@
     "mode": "hold"
   },
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"
   },
   "permissions": {
@@ -20,9 +19,7 @@
       "Grep",
       "WebFetch",
       "WebSearch",
-      "Task",
-      "TeamCreate",
-      "TeamDelete",
+      "Agent",
       "Skill",
       "Monitor",
       "Bash(*)",
