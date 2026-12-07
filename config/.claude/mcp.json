@@ -1,60 +1,8 @@
 {
   "mcpServers": {
-    "honeybadger": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e",
-        "HONEYBADGER_PERSONAL_AUTH_TOKEN",
-        "ghcr.io/honeybadger-io/honeybadger-mcp-server"
-      ],
-      "env": {
-        "HONEYBADGER_PERSONAL_AUTH_TOKEN": "${HONEYBADGER_PERSONAL_AUTH_TOKEN}"
-      }
-    },
-    "figma-desktop": {
-      "type": "http",
-      "url": "http://127.0.0.1:3845/mcp"
-    },
-    "figma": {
-      "type": "http",
-      "url": "https://mcp.figma.com/mcp"
-    },
-    "circleci": {
-      "command": "npx",
-      "args": ["-y", "@circleci/mcp-server-circleci@latest"],
-      "env": {
-        "CIRCLECI_TOKEN": "${CIRCLECI_TOKEN}"
-      }
-    },
-    "sentry": {
-      "command": "npx",
-      "args": ["@sentry/mcp-server"],
-      "env": {
-        "SENTRY_ACCESS_TOKEN": "${SENTRY_ACCESS_TOKEN}"
-      }
-    },
-    "devin": {
-      "type": "http",
-      "url": "https://mcp.devin.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${DEVIN_API_KEY}",
-        "X-Org-Id": "${DEVIN_ORG_ID}"
-      }
-    },
-    "miro": {
-      "type": "http",
-      "url": "https://mcp.miro.com"
-    },
     "notion": {
       "type": "http",
       "url": "https://mcp.notion.com/mcp"
-    },
-    "datadog": {
-      "type": "http",
-      "url": "https://mcp.datadoghq.com/v1/mcp"
     },
     "playwright": {
       "command": "npx",
