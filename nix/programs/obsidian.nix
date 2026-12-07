@@ -14,7 +14,6 @@ let
     "page-preview.json"
     "backlink.json"
     "canvas.json"
-    "plugins/cm-editor-syntax-highlight-obsidian"
     "plugins/darlal-switcher-plus"
     "plugins/keyboard-analyzer"
     "plugins/obsidian-git"
