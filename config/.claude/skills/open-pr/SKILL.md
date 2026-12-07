@@ -1,12 +1,12 @@
 ---
 name: open-pr
-description: 現在のブランチのPRをブラウザで開く
+description: Open the current branch's PR in the browser
 allowed-tools: Bash(gh pr view:*)
 disable-model-invocation: true
 ---
 
-現在のブランチに紐づくPRをブラウザで開きました。
+Opened the PR for the current branch in the browser.
 
-実行結果: !`gh pr view --web 2>&1`
+Result: !`gh pr view --web 2>&1`
 
-上の結果を1行で報告するだけにとどめる。PRが存在しない場合もその旨を伝えるだけで、PRの作成は行わない。
+Report the result above in one line. If there is no PR, just say so and do not create one.

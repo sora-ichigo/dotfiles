@@ -29,49 +29,9 @@ make brew
 
 ### Adding New Packages
 
-#### Nix Packages (CLI tools)
-
-Add to `home.packages` in `nix/home.nix`:
-
-```nix
-home.packages = with pkgs; [
-  # existing packages...
-  new-package-name
-];
-```
-
-#### Program with Configuration
-
-Create a new file in `nix/programs/`:
-
-```nix
-# nix/programs/tool-name.nix
-{ config, pkgs, ... }:
-
-{
-  programs.toolName = {
-    enable = true;
-    # additional configuration
-  };
-}
-```
-
-Then import it in `nix/home.nix`:
-
-```nix
-imports = [
-  # existing imports...
-  ./programs/tool-name.nix
-];
-```
-
-#### Homebrew Cask (GUI apps)
-
-Add to `Brewfile`:
-
-```ruby
-cask "app-name"
-```
+- CLI tools: add to `home.packages` in `nix/home.nix`
+- Programs with configuration: create `nix/programs/<tool>.nix` and import it in `nix/home.nix`
+- GUI apps: add a `cask` to `Brewfile`
 
 ### Configuration Files Management
 
@@ -131,7 +91,3 @@ cask "app-name"
 
 - codex: 使っていないため設定を削除した
 - Gemini CLI: 2026-06-18 に個人向け OAuth サインイン（無料枠 / AI Pro / Ultra）が停止され、個人アカウントでは利用できないため導入しない。使うには billing 有効な API キー、Vertex AI、または Code Assist Standard/Enterprise ライセンスが必要
-
-## Memories
-
-- dotfile管理を足すときは Home Manager の設定を使う

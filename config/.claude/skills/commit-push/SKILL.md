@@ -1,75 +1,32 @@
 ---
 name: commit-push
-description: 現在の変更を適切にコミットしてプッシュし、PRがなければ作成する
+description: Commit and push the current changes, and create a PR if there is none
 disable-model-invocation: true
 ---
 
-現在の変更を適切にコミットしてプッシュします。PRがまだ存在しない場合は作成します。
+Commit and push the current changes. Create a PR if the branch has none.
 
-## 手順
+## Commit
 
-1. 変更内容の確認 (`git status`, `git diff`)
-2. 今回の作業に関連するファイルのみを選択的にステージング
-   - `git add [specific-files]` を使用
-   - **`git add .` や `git add -A` は使用しない**
-3. ステージングした内容の確認 (`git diff --cached`)
-4. 最近のコミットメッセージを確認 (`git log --oneline -5`)
-5. Conventional Commitsに従ったコミットメッセージを作成
-6. コミット実行
-7. リモートリポジトリへプッシュ
-8. PRの確認と作成
-   - `gh pr view` でPRが存在するか確認
-   - PRがなければ `gh pr create` で作成（後述の「PR作成時のフォーマット」に従う）
+- Stage only the files related to this work with `git add <files>`. Never use `git add .` or `git add -A`
+- Follow Conventional Commits and the style of recent commits (`git log --oneline -5`)
+- Write the description in Japanese, in one line, focused on the main change
 
-## Conventional Commits形式
+## PR
 
-```
-<type>: <description>
-
-[optional body]
-```
-
-### Type一覧
-- `feat`: 新機能
-- `fix`: バグ修正
-- `docs`: ドキュメントのみの変更
-- `style`: コードの意味に影響しない変更（空白、フォーマット等）
-- `refactor`: バグ修正や機能追加を伴わないコード変更
-- `perf`: パフォーマンス改善
-- `test`: テストの追加・修正
-- `chore`: ビルドプロセスやツールの変更
-- `ci`: CI関連の変更
-- `build`: ビルドシステムや依存関係の変更
-
-## コミットメッセージのガイドライン
-
-- **必ずConventional Commits形式に従う**
-- descriptionは日本語で記述
-- 1行で変更内容を簡潔に説明（50文字以内推奨）
-- 現在形・命令形で記述（「〜を追加する」「〜を修正する」）
-- 複数の変更がある場合は、主要な変更に焦点を当てる
-
-## PR作成時のフォーマット
-
-PRがない場合は以下のフォーマットで作成する:
+If `gh pr view` finds no PR, create one with `gh pr create --assignee @me` and this body:
 
 ```markdown
 ## Why
 
-- 実装の背景や課題について書く。親Issueがある場合はその issue URL を必須で記載する
+- Background and problem. Always include the parent issue URL if there is one
 
 ## What
 
-- 実装の概要について簡潔に書く
+- Summary of the change. Nest bullets or add H3 headings for details if needed
 ```
 
-- PR body にH1タイトルを含めない
-- issue/PR URL は `#<id>` 形式ではなくフル URL を使用
-- Why/What の分類を正しく行う
-- PR作成時は自分自身を assignee に追加する（`--assignee @me`）
-
-## 重要な注意事項
-
-- **関係ない変更をコミットに含めない**
-- 作業ディレクトリの全変更を確認し、今回の作業に関連するファイルのみを選択
-- 自動生成ファイルや一時ファイルが含まれていないか確認
+- Write the body in Japanese and do not include an H1 title
+- Focus on the why and what of the whole PR, not the history of changes within it
+- Put purposes and background ("〜するため") in Why and what the change does in What
+- Use full URLs (https://github.com/...) for issues and PRs, not `#<id>`
