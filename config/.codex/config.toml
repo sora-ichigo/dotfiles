@@ -3,6 +3,7 @@ model_reasoning_effort = "medium"
 hide_agent_reasoning = true
 
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 sandbox_mode = "workspace-write"
 
 notify = ["bash", "-lc", "afplay /System/Library/Sounds/Ping.aiff"]
