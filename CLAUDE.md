@@ -94,6 +94,7 @@ cask "app-name"
   - 各 vault の `.gitignore` で、共通設定のパス・`workspace.json`・`workspace-mobile.json`・`.trash/`・`.DS_Store` を除外する
   - Excalidraw 以外のプラグインの設定（`plugins/*/data.json`）はフォルダごと共通なので、vault ごとには変えられない
 - memo は年で分ける。ノートと単独の図は作った年のフォルダ（`2024/` など）、ノートに埋め込む図はノートと同じフォルダの下の `attachments/`、使わなくなった daily などは `archive/` に置く。新規ノートと新しい図は今年のフォルダにできるので、年が変わったら memo の `app.json` の `newFileFolderPath` と Excalidraw の `data.json` の `folder` を新しい年に書き換える。personal の Excalidraw の `folder` は空（vault 直下）にしてあり、図はノートに埋め込むコマンドかフォルダの右クリックから作る。添付はノートと同じフォルダの下の `attachments/` に置く。テンプレートは使わない
+- memo の `archive/` は普段は見えなくする。CSS スニペット `snippets/hideArchive.css` でファイルエクスプローラーから隠し、memo の `app.json` の `userIgnoreFilters` で検索・クイックスイッチャー・グラフから外す。見たいときは設定の外観で `hideArchive` をオフにする
 - Obsidian Sync は使わない。同期は Obsidian Git プラグイン（`plugins/obsidian-git/`）で、起動時と 5 分おきに pull し、編集が止まって 3 分たつと commit して、pull（rebase）してから push する
 - スマホには vault を置かない。スマホからは Claude アプリや GitHub アプリで GitHub 上のリポジトリを触る
 

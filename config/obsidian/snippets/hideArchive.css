@@ -1,0 +1,4 @@
+.nav-folder-title[data-path="archive"],
+.nav-folder-title[data-path="archive"] + .nav-folder-children {
+  display: none;
+}
