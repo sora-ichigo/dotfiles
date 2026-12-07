@@ -19,10 +19,6 @@
 - Clone repositories only with `ghq get`, under `~/ghq/`. Never clone anywhere else. Look for existing clones under `~/ghq/` too
 - After merging a PR, run the `cleanup` skill right away without asking
 
-## Google Workspace
-
-- Use the `gws` command for Google Workspace (Gmail, Google Calendar, etc.), not the claude.ai connectors
-
 ## Development
 
 - Prefer existing solutions (code in the repository, library and framework APIs) over writing your own
