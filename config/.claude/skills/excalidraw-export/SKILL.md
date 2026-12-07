@@ -1,34 +1,34 @@
 ---
 name: excalidraw-export
-description: .excalidraw ファイルを PNG 画像にエクスポートする。Playwright で Chromium を開き、Excalidraw 公式の @excalidraw/utils の exportToSvg で SVG を描画してから PNG として保存する
-argument-hint: <input.excalidraw> [出力先 / オプション]
+description: Export a .excalidraw file to PNG. Opens Chromium with Playwright, renders SVG with exportToSvg from the official @excalidraw/utils, and saves it as PNG
+argument-hint: <input.excalidraw> [output / options]
 ---
 
-`.excalidraw`（Excalidraw のシーン JSON）を PNG に書き出します。
+Export a `.excalidraw` file (Excalidraw scene JSON) to PNG.
 
-## 手順
+## Steps
 
-1. 対象ファイルを特定する。引数がなければ、会話の文脈やカレントディレクトリの `*.excalidraw` から判断し、曖昧ならユーザーに確認する
-2. 同梱スクリプトを実行する
+1. Identify the target file. Without an argument, infer it from the conversation or `*.excalidraw` in the current directory, and ask the user if it is ambiguous
+2. Run the bundled script
 
 ```bash
 ~/.claude/skills/excalidraw-export/scripts/export.sh <input.excalidraw> [options]
 ```
 
-| オプション | 既定値 | 説明 |
+| Option | Default | Description |
 | --- | --- | --- |
-| `-o, --output <path>` | 入力と同じ場所の `<name>.png` | PNG の出力先 |
-| `--scale <n>` | `2` | 解像度の倍率 |
-| `--padding <px>` | `10` | 図の周囲の余白 |
-| `--dark` | なし | ダークテーマで書き出す |
-| `--transparent` | なし | 背景を透過にする |
-| `--svg <path>` | なし | 中間の SVG も保存する |
+| `-o, --output <path>` | `<name>.png` next to the input | PNG output path |
+| `--scale <n>` | `2` | Resolution scale |
+| `--padding <px>` | `10` | Padding around the drawing |
+| `--dark` | off | Export with the dark theme |
+| `--transparent` | off | Transparent background |
+| `--svg <path>` | none | Also save the intermediate SVG |
 
-3. 出力された PNG を Read で開いて描画結果（テキスト・フォント・画像の欠け）を確認し、出力パスとサイズを報告する
+3. Open the PNG with Read to check the rendering (missing text, fonts, or images), then report the output path and size
 
-## 仕組み
+## How it works
 
-- 初回実行時に `~/.cache/claude-excalidraw-export` へ `playwright` と `@excalidraw/utils` をインストールし、Chromium をダウンロードする（数分かかるため Bash の timeout を長めに取る）
-- `page.route` でローカルの `@excalidraw/utils` を配信し、ブラウザ内で `exportToSvg` を実行する。フォントはサブセット化されて SVG に埋め込まれる
-- SVG を DOM に挿入してフォントの読み込みを待ち、`deviceScaleFactor` に倍率を設定した要素スクリーンショットで PNG にする
-- ライブラリのバージョンは `export.sh` 冒頭で固定している。更新するときはそこを書き換える
+- The first run installs `playwright` and `@excalidraw/utils` into `~/.cache/claude-excalidraw-export` and downloads Chromium. This takes a few minutes, so use a long Bash timeout
+- `page.route` serves the local `@excalidraw/utils`, and `exportToSvg` runs in the browser. Fonts are subset and embedded in the SVG
+- The SVG is inserted into the DOM, fonts are awaited, and an element screenshot with `deviceScaleFactor` set to the scale produces the PNG
+- Library versions are pinned at the top of `export.sh`. Edit them there to update

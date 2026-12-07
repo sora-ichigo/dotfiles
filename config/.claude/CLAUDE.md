@@ -1,48 +1,32 @@
 # CLAUDE.md
 
-## Conversation Guidelines
+## Conversation
 
-- 常に日本語で会話する
-- 応答も、作業中の進捗報告も、ファイルに書き出す成果物（PR description、レポート等）も簡潔に保つ。前置きや注意書きは短くまとめ、本題に文量を割く。詳細を明示的に求められない限り要点のみを述べる
-- サブエージェントへの委譲は、独立して並列化できる大きめの作業に限る
-- ドキュメントや Issue / PR のコメントを更新するときは「追記）」のようなつぎはぎの差分を足さない。既存の記述と矛盾する部分は書き換え、不要になった記述は削除して、常に全体が最新版として読める状態に保つ
+- Always talk to the user in Japanese
+- Keep responses, progress updates, and written deliverables (PR descriptions, reports, etc.) concise. Keep preambles and caveats short and spend words on the substance. Give only the key points unless asked for detail
+- Delegate to subagents only for large pieces of work that can run independently in parallel
+- When updating documents or Issue / PR comments, never append patch-style notes such as "追記）". Rewrite whatever contradicts the new state and delete what is no longer needed, so the whole text always reads as the latest version
 
-## Code Style Guidelines
+## Code Style
 
-- コードコメントは一切書かないでください
-- 不要な空白は削除してください
-- 新規ファイルを作成する際は必ず末尾に改行を足すこと
+- Never write code comments
+- Remove unnecessary whitespace
+- Always end new files with a trailing newline
 
-## GitHub Operations
+## GitHub
 
-- GitHubのリソース（リポジトリ、Issue、PR、コード等）を操作する際は、`gh` コマンド（GitHub CLI）を使用する
-- WebFetchやWebSearchではなく、`gh` コマンドを優先する
-- リポジトリの clone は `ghq get` で `~/ghq/` の下にだけ作る。ほかの場所には絶対に clone しない。既存の clone を探すときも `~/ghq/` を見る
-- PR をマージしたら、確認を取らずに続けて cleanup まで行う
-  1. デフォルトブランチに切り替えて最新を pull する
-  2. マージ済みのローカルブランチを削除する（リモートブランチが残っていれば削除する）
-  3. 作業に使った git worktree があれば削除する
+- Use the `gh` command (GitHub CLI) for GitHub resources (repositories, issues, PRs, code, etc.), in preference to WebFetch or WebSearch
+- Clone repositories only with `ghq get`, under `~/ghq/`. Never clone anywhere else. Look for existing clones under `~/ghq/` too
+- After merging a PR, run the `cleanup` skill right away without asking
 
-## Google Workspace Operations
+## Google Workspace
 
-- Google Workspace の操作（Gmail、Google Calendar 等）を行う際は、`gws` コマンドを使用する
+- Use the `gws` command for Google Workspace (Gmail, Google Calendar, etc.), not the claude.ai connectors
 
-## Development Philosophy
+## Development
 
-### Before Implementation
-
-- 新しい機能を実装する前に、以下を必ず確認する：
-  1. 既存のコードベース内に同様の実装やユーティリティがないか検索する
-  2. 使用しているライブラリ/フレームワークに該当する API や機能がないか確認する
-- 「自分で実装する」より「既存の解決策を使う」を優先する
-
-### Test-Driven Development (TDD)
-
-- 原則としてテスト駆動開発（TDD）で進める
-- 期待される入出力に基づき、まずテストを作成する
-- 実装コードは書かず、テストのみを用意する
-- テストを実行し、失敗を確認する
-- テストが正しいことを確認できた段階でコミットする
-- その後、テストをパスさせる実装を進める
-- 実装中はテストを変更せず、コードを修正し続ける
-- すべてのテストが通過するまで繰り返す
+- Prefer existing solutions (code in the repository, library and framework APIs) over writing your own
+- Follow TDD by default:
+  1. Write only the tests first, based on the expected inputs and outputs, run them, and confirm they fail
+  2. Commit once the tests are confirmed correct
+  3. Implement until all tests pass, without changing the tests

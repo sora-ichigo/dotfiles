@@ -1,29 +1,17 @@
 ---
 name: cleanup
-description: PRマージ後にワークツリーを削除してセッションを片付ける
-disable-model-invocation: true
+description: Clean up after a PR is merged by updating the default branch, deleting the merged branch, and removing the worktree
 ---
 
-作業が完了したワークツリーを削除し、セッションを元のディレクトリに戻して片付けます。
+Clean up after the current branch's PR has been merged.
 
-## 前提
+## Steps
 
-- このセッションが `EnterWorktree` で作成したワークツリーで作業していること
-- 作業内容（コミット）はすでにPRとしてマージ済み、または破棄してよい状態であること
+1. Confirm the PR is merged with `gh pr view --json state,headRefName`. If it is not merged, stop and tell the user
+2. If this session is in a worktree created by `EnterWorktree`, leave it with `ExitWorktree` using `action: "remove"` and `discard_changes: true`. For any other worktree, run `git worktree remove <path>`
+3. Switch to the default branch and pull the latest changes
+4. Delete the merged local branch with `git branch -D`, and delete the remote branch if it still exists
 
-## 手順
+## Notes
 
-1. ワークツリーの状態を確認する
-   - 未マージのコミットや未コミットの変更がないか `git status`, `git log` で確認する
-2. ワークツリーのコミットがリモートにマージ済みか確認する
-   - `gh pr view` でPRがMERGED状態か確認する
-3. `ExitWorktree` でワークツリーを削除する
-   - マージ済みで残コミットが破棄対象なら `action: "remove"`, `discard_changes: true`
-   - まだ残したい変更があれば `action: "keep"` を使う
-4. 元のディレクトリに戻ったことを確認する
-
-## 重要な注意事項
-
-- **マージ前の作業を誤って破棄しない**：`discard_changes: true` を使う前に、コミットがリモートに反映済みか必ず確認する
-- マージが未完了の場合は、先にマージを済ませてから片付ける
-- 残しておきたい変更がある場合は `action: "keep"` を選び、削除しない
+- Never discard unmerged work. If the worktree has uncommitted changes or commits not included in the merged PR, use `action: "keep"` and ask the user
