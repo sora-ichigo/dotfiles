@@ -78,10 +78,22 @@ cask "app-name"
 - Place application config files in `config/` directory matching the target location structure
 - Files in `config/` are symlinked to `$HOME/` by Home Manager or manually
 - For Nix-managed programs, prefer using Home Manager's native configuration options
-- ghq の root 外に実体を置く必要があるリポジトリ（Obsidian vault 内のものなど）は、`nix/programs/ghq.nix` で `mkOutOfStoreSymlink` を使い、ghq 側のパスから実体へのシンボリックリンクを張る
-- git 管理していない Obsidian vault 自体（`~/.obsidian/igsr5`）も、同じ方法で `ghq/github.com/sora-ichigo/obsidian` からリンクを張る。`ghq list` は `.git` のあるディレクトリしか拾わないため、一覧には出ない
-- ツール自身が設定ファイルに書き戻す場合は `home.file` を使わない。Nix store へのシンボリックリンクは読み取り専用のため書き込みが失敗する。`home.activation` で書き込み可能な実ファイルとしてコピーし、ツールが書き込む区画だけ引き継ぐ
+- ghq の root 外に実体を置く必要があるリポジトリ（Obsidian の vault など）は、`nix/programs/ghq.nix` で `mkOutOfStoreSymlink` を使い、ghq 側のパスから実体へのシンボリックリンクを張る
+- ツール自身が設定ファイルに書き戻す場合は、Nix store へのリンク（`home.file` の通常の `source`・`text`）を使わない。読み取り専用のため書き込みが失敗する。dotfiles の中の実ファイルをそのまま書き換えてよいなら `mkOutOfStoreSymlink` でリンクする。ツールが書き込む区画を dotfiles に入れたくないなら、`home.activation` で書き込み可能な実ファイルとしてコピーし、ツールが書き込む区画だけ引き継ぐ
 - 起動中に設定を読み込むツールは `home.activation` で明示的に再起動・再読込する。Home Manager はシンボリックリンクを張り替えるだけで、稼働中のプロセスには何も伝えない。launchd agent も plist が前回と同一なら Home Manager 側の処理ごとスキップされるため、設定だけを変えても反映されない。SketchyBar は `launchctl kickstart -k` で再起動し、AeroSpace は `aerospace reload-config` で読み直す
+
+### Obsidian
+
+- vault は `~/.obsidian/memo`（雑なメモ。`sora-ichigo/memo`）と `~/.obsidian/personal`（整理した個人の資料。`sora-ichigo/personal`）の 2 つで、vault ごとに private の GitHub リポジトリにする。ghq からは `ghq.nix` でリンクする
+- 1 つのリポジトリにまとめない。AI エージェントがリポジトリを取ってきたときに、ほかの vault の中身で文脈が汚れないようにするため
+- `~/.obsidian/wantedly`（`sora-ichigo/wantedly`）は会社の資料。vault にはせず、ghq からのリンクだけ張る
+- プラグインと共通の設定は `config/obsidian/` に 1 か所だけ置き、`nix/programs/obsidian.nix` で各 vault の `.obsidian/` に `mkOutOfStoreSymlink` でリンクする。Obsidian が設定を書き戻すので、Nix store ではなく dotfiles の実ファイルを指す。vault を足すときは `obsidian.nix` の `vaults` に足す
+  - 共通: `plugins/`・`snippets/`・`themes/`・`hotkeys.json`・`appearance.json`・`community-plugins.json`・`core-plugins.json`・`.obsidian.vimrc`（vault 直下）
+  - vault ごと（各 vault のリポジトリで管理）: `app.json`（新規ノートや添付の置き場所）・`bookmarks.json`・`graph.json` など。`workspace.json` は git 管理しない
+  - 各 vault の `.gitignore` で、共通設定のパス・`workspace.json`・`workspace-mobile.json`・`.trash/`・`.DS_Store` を除外する
+  - プラグインの設定（`plugins/*/data.json`）も共通なので、フォルダを指定する設定（periodic-notes の日記の置き場所など）は memo の構成に合わせてある
+- Obsidian Sync は使わない。同期は Obsidian Git プラグイン（`plugins/obsidian-git/`）で、起動時と 5 分おきに pull し、編集が止まって 3 分たつと commit して、pull（rebase）してから push する
+- スマホには vault を置かない。スマホからは Claude アプリや GitHub アプリで GitHub 上のリポジトリを触る
 
 ### AeroSpace のワークスペース配置
 
