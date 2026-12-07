@@ -91,7 +91,8 @@ cask "app-name"
   - 共通: `plugins/`・`snippets/`・`themes/`・`hotkeys.json`・`appearance.json`・`community-plugins.json`・`core-plugins.json`・`.obsidian.vimrc`（vault 直下）
   - vault ごと（各 vault のリポジトリで管理）: `app.json`（新規ノートや添付の置き場所）・`bookmarks.json`・`graph.json` など。`workspace.json` は git 管理しない
   - 各 vault の `.gitignore` で、共通設定のパス・`workspace.json`・`workspace-mobile.json`・`.trash/`・`.DS_Store` を除外する
-  - プラグインの設定（`plugins/*/data.json`）も共通なので、フォルダを指定する設定（periodic-notes の日記の置き場所など）は memo の構成に合わせてある
+  - プラグインの設定（`plugins/*/data.json`）も共通なので、フォルダを指定する設定は vault ごとに変えられない。Excalidraw の図は vault 直下に作る
+- memo はほぼ平らな構成にしている。新規ノートと図は直下に置き、フォルダは `archive/`（使わなくなった daily などの古いもの）・`attachments/`・`templates/` だけ
 - Obsidian Sync は使わない。同期は Obsidian Git プラグイン（`plugins/obsidian-git/`）で、起動時と 5 分おきに pull し、編集が止まって 3 分たつと commit して、pull（rebase）してから push する
 - スマホには vault を置かない。スマホからは Claude アプリや GitHub アプリで GitHub 上のリポジトリを触る
 
