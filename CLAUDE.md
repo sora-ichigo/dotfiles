@@ -80,6 +80,7 @@ cask "app-name"
 - For Nix-managed programs, prefer using Home Manager's native configuration options
 - ghq の root 外に実体を置く必要があるリポジトリ（Obsidian の vault など）は、`nix/programs/ghq.nix` で `mkOutOfStoreSymlink` を使い、ghq 側のパスから実体へのシンボリックリンクを張る
 - ツール自身が設定ファイルに書き戻す場合は、Nix store へのリンク（`home.file` の通常の `source`・`text`）を使わない。読み取り専用のため書き込みが失敗する。dotfiles の中の実ファイルをそのまま書き換えてよいなら `mkOutOfStoreSymlink` でリンクする。ツールが書き込む区画を dotfiles に入れたくないなら、`home.activation` で書き込み可能な実ファイルとしてコピーし、ツールが書き込む区画だけ引き継ぐ
+- `mkOutOfStoreSymlink` でフォルダごと張っていたリンクを、中のファイルやフォルダごとのリンクに分けるときは、`make nix` の前に古いフォルダのリンクを外して空のフォルダを作っておく。古いリンクが残っていると、Home Manager はそれをたどって dotfiles の中に新しいリンクを張り、本物のファイルを `*.backup` に退避してしまう
 - 起動中に設定を読み込むツールは `home.activation` で明示的に再起動・再読込する。Home Manager はシンボリックリンクを張り替えるだけで、稼働中のプロセスには何も伝えない。launchd agent も plist が前回と同一なら Home Manager 側の処理ごとスキップされるため、設定だけを変えても反映されない。SketchyBar は `launchctl kickstart -k` で再起動し、AeroSpace は `aerospace reload-config` で読み直す
 
 ### Obsidian
