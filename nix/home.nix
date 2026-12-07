@@ -21,6 +21,7 @@
     ./programs/redis.nix
     ./programs/chrome.nix
     ./programs/ghq.nix
+    ./programs/obsidian.nix
     ./programs/menubar.nix
     ./programs/sketchybar.nix
     ./programs/macskk.nix

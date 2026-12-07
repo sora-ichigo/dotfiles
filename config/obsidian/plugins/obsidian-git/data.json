@@ -1,0 +1,12 @@
+{
+  "autoPullOnBoot": true,
+  "autoPullInterval": 5,
+  "autoSaveInterval": 3,
+  "autoBackupAfterFileChange": true,
+  "autoPushInterval": 0,
+  "differentIntervalCommitAndPush": false,
+  "disablePush": false,
+  "pullBeforePush": true,
+  "syncMethod": "rebase",
+  "disablePopupsForNoChanges": true
+}

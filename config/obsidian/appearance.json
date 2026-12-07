@@ -1,0 +1,9 @@
+{
+  "accentColor": "",
+  "theme": "moonstone",
+  "enabledCssSnippets": [
+    "customLineWidth"
+  ],
+  "cssTheme": "Things",
+  "showRibbon": true
+}
