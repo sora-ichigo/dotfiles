@@ -88,10 +88,11 @@ cask "app-name"
 - 1 つのリポジトリにまとめない。AI エージェントがリポジトリを取ってきたときに、ほかの vault の中身で文脈が汚れないようにするため
 - `~/.obsidian/wantedly`（`sora-ichigo/wantedly`）は会社の資料。vault にはせず、ghq からのリンクだけ張る
 - プラグインと共通の設定は `config/obsidian/` に 1 か所だけ置き、`nix/programs/obsidian.nix` で各 vault の `.obsidian/` に `mkOutOfStoreSymlink` でリンクする。Obsidian が設定を書き戻すので、Nix store ではなく dotfiles の実ファイルを指す。vault を足すときは `obsidian.nix` の `vaults` に足す
-  - 共通: `plugins/`・`snippets/`・`themes/`・`hotkeys.json`・`appearance.json`・`community-plugins.json`・`core-plugins.json`・`.obsidian.vimrc`（vault 直下）
-  - vault ごと（各 vault のリポジトリで管理）: `app.json`（新規ノートや添付の置き場所）・`bookmarks.json`・`graph.json` など。`workspace.json` は git 管理しない
+  - 共通: `plugins/`・`snippets/`・`themes/`・`hotkeys.json`・`appearance.json`・`community-plugins.json`・`core-plugins.json`・`app.json`（エディタの設定。新規ノートは開いているノートと同じフォルダ、添付はその下の `attachments/`）・`types.json`・`page-preview.json`・`backlink.json`・`canvas.json`・`.obsidian.vimrc`（vault 直下）
+  - vault ごと（各 vault のリポジトリで管理）: その vault のファイルを指す `bookmarks.json`・`graph.json` と、テンプレートのフォルダを指す `templates.json`。`workspace.json` は git 管理しない
   - 各 vault の `.gitignore` で、共通設定のパス・`workspace.json`・`workspace-mobile.json`・`.trash/`・`.DS_Store` を除外する
-  - プラグインの設定（`plugins/*/data.json`）も共通なので、フォルダを指定する設定（periodic-notes の日記の置き場所など）は memo の構成に合わせてある
+  - プラグインの設定（`plugins/*/data.json`）も共通なので、フォルダを指定する設定は vault ごとに変えられない。Excalidraw の図は vault 直下に作る
+- memo はほぼ平らな構成にしている。ノートと図は直下に置き、フォルダは `archive/`（使わなくなった daily などの古いもの）・`attachments/`・`templates/` だけ
 - Obsidian Sync は使わない。同期は Obsidian Git プラグイン（`plugins/obsidian-git/`）で、起動時と 5 分おきに pull し、編集が止まって 3 分たつと commit して、pull（rebase）してから push する
 - スマホには vault を置かない。スマホからは Claude アプリや GitHub アプリで GitHub 上のリポジトリを触る
 

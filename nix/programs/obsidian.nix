@@ -11,6 +11,11 @@ let
     "appearance.json"
     "community-plugins.json"
     "core-plugins.json"
+    "app.json"
+    "types.json"
+    "page-preview.json"
+    "backlink.json"
+    "canvas.json"
   ];
   link = path: config.lib.file.mkOutOfStoreSymlink "${shared}/${path}";
   vaultFiles = vault:
