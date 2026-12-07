@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to coding agents (Claude Code, Codex) when working with code in this repository.
 
 ## System Overview
 
@@ -78,9 +78,13 @@ make brew
 
 ### AI コーディングエージェントの設定
 
+- Claude Code と Codex で指示と skills を共通にし、`config/agents/` に置く
+  - 全体の指示 `config/agents/AGENTS.md` を `~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md` にリンクする。Claude Code はユーザー全体の指示として `~/.claude/CLAUDE.md` しか読まないため
+  - skills は `config/agents/skills/` を `~/.claude/skills` と `~/.agents/skills`（Codex が読む場所）にリンクする。SKILL.md の frontmatter には `name` と `description` を書く（Codex は両方を必須とする）
+  - このリポジトリの指示も、両方が読める `AGENTS.md` に書く。Claude Code は同じ場所に `CLAUDE.md` が無ければ `AGENTS.md` を読む（v2.1.277 以降）
 - Claude Code の設定は `config/.claude/` に置く
-- skills は `config/.claude/skills/` を単一のソースとする。SKILL.md の frontmatter には `name` を書く（Claude Code はディレクトリ名から推論するので省略できるが、Agent Skills 標準に準拠した他ツールは `name` を要求する）
-- MCP サーバーは `config/.claude/mcp.json` に定義し、`make claude-code` が `claude mcp add` に流し込む
+- Codex の設定は `config/.codex/config.toml` に置く。Codex はプロジェクトの信頼設定や画面の状態を `config.toml` に書き戻すため、`nix/programs/codex.nix` の `home.activation` で書き込み可能な実ファイルとしてコピーし、Codex が書く `[projects.*]`・`[tui]`・`[notice]` の区画だけを元のファイルから引き継ぐ。それ以外の区画は dotfiles の内容で上書きされる
+- Claude Code の MCP サーバーは `config/.claude/mcp.json` に定義し、`make claude-code` が `claude mcp add` に流し込む
 - セッション内の diff サイドバーは使わないため、`~/.claude.json` の `diffSidebarOpen` を `false` にして無効化している。`~/.claude.json` は Claude Code 自身が書き戻すので、`nix/programs/claude-code.nix` の `home.activation` でこのキーだけを書き換える
 - Claude Code 2.1.334 から 1M コンテキストのモデルでも約 400K で自動 compact が走るようになったため、`config/.claude/settings.json` の `env` で `CLAUDE_CODE_AUTO_COMPACT_WINDOW` を `1000000` にして 1M に戻している。この環境変数は `/autocompact` やモデルごとの設定より優先される
 - 応答完了（Stop）と入力待ち（Notification）の hook で `config/.claude/notify.sh` が terminal-notifier で macOS 通知を出す。応答完了の本文には最後の応答（`last_assistant_message`）の先頭 100 文字を使う。tmux 内で動いていれば、サブタイトルに tmux セッション名を出し、通知をクリックすると WezTerm が前面に出て通知元の pane に切り替わる。`claude agents` のバックグラウンドセッションは daemon 配下で動き `TMUX_PANE` を持たないため、`cwd` かその親ディレクトリで開いている pane を遷移先にする。claude が動いている pane をパスの近さより優先する。親ディレクトリの pane の `claude agents` からセッションを操作しているときに、同じリポジトリを開いた別の pane へ飛ばないようにするため。`cwd` が ghq 配下の symlink の実体（Obsidian vault 内のリポジトリなど）なら、ghq 側のパスでも pane を探す。環境変数 `CLAUDE_NTFY_TOPIC` があれば ntfy.sh にも送る。有効にするには 1Password にトピック名を保存して `config/secrets.json` に参照を足し、`make secrets` を実行する。トピック名を知っていれば誰でも購読できるため、推測されにくい文字列にする
@@ -89,5 +93,4 @@ make brew
 
 ### 導入していないツール
 
-- codex: 使っていないため設定を削除した
 - Gemini CLI: 2026-06-18 に個人向け OAuth サインイン（無料枠 / AI Pro / Ultra）が停止され、個人アカウントでは利用できないため導入しない。使うには billing 有効な API キー、Vertex AI、または Code Assist Standard/Enterprise ライセンスが必要

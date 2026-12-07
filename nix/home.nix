@@ -12,6 +12,7 @@
     ./programs/mise.nix
     ./programs/direnv.nix
     ./programs/claude-code.nix
+    ./programs/codex.nix
     ./programs/wezterm.nix
     ./programs/aerospace.nix
     ./programs/git-worktree-runner.nix
