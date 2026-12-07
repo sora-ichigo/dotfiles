@@ -19,7 +19,6 @@ let
     "plugins/obsidian-git"
     "plugins/obsidian-vimrc-support"
     "plugins/quick-explorer"
-    "plugins/settings-search"
     "plugins/obsidian-excalidraw-plugin/main.js"
     "plugins/obsidian-excalidraw-plugin/manifest.json"
     "plugins/obsidian-excalidraw-plugin/styles.css"
