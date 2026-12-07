@@ -4,3 +4,4 @@
 /.idea
 # Neovim backup
 config/.config/nvim.bak/
+config/obsidian/plugins/obsidian-git/obsidian_askpass.sh
