@@ -26,19 +26,11 @@
       "Skill",
       "Monitor",
       "Bash(*)",
-      "mcp__context7__*",
-      "mcp__plugin_context7-plugin_context7__*",
       "mcp__plugin_slack_slack__*",
-      "mcp__honeybadger__*",
       "mcp__claude_ai_github__*",
-      "mcp__pencil__*",
-      "mcp__figma-desktop__*",
-      "mcp__devin__*",
-      "mcp__figma__*",
-      "mcp__sentry__*",
-      "mcp__miro__*",
       "mcp__notion__*",
-      "mcp__circleci__*"
+      "mcp__playwright__*",
+      "mcp__excalidraw__*"
     ],
     "deny": [
       "Bash(rm -rf *)",
@@ -49,41 +41,18 @@
       "Bash(git checkout -- .)",
       "Bash(git restore .)"
     ],
-    "ask": ["Bash(kube*)"],
-    "additionalDirectories": ["~/.obsidian/igsr5/01_dailynotes"]
+    "ask": ["Bash(kube*)"]
   },
   "extraKnownMarketplaces": {
-    "context7": {
-      "source": {
-        "source": "github",
-        "repo": "upstash/context7"
-      }
-    },
-    "wantedly-cc-plugins": {
-      "source": {
-        "source": "github",
-        "repo": "wantedly/claude-code-plugins"
-      }
-    },
     "claude-plugins-official": {
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
       }
-    },
-    "crit": {
-      "source": {
-        "source": "github",
-        "repo": "tomasz-tomczyk/crit"
-      }
     }
   },
   "enabledPlugins": {
-    "context7-plugin@context7-marketplace": true,
-    "marp-wantedly@wantedly-cc-plugins": true,
-    "product-design@wantedly-cc-plugins": true,
-    "slack@claude-plugins-official": true,
-    "crit@crit": true
+    "slack@claude-plugins-official": true
   },
   "statusLine": {
     "type": "command",

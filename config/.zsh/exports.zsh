@@ -54,9 +54,6 @@ export BAT_THEME="Solarized (light)"
 # lazygit
 export LG_CONFIG_FILE=$HOME/.config/lazygit/config.yml
 
-# wantedly
-export PATH=$HOME/.wantedly/bin:$PATH
-
 # google-cloud-sdk
 export PATH=$HOME/google-cloud-sdk/bin:$PATH
 if [ -f '/Users/ichigo/google-cloud-sdk/path.zsh.inc' ]; then
