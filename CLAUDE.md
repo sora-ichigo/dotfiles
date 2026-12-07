@@ -87,12 +87,12 @@ cask "app-name"
 - vault は `~/.obsidian/memo`（雑なメモ。`sora-ichigo/memo`）と `~/.obsidian/personal`（整理した個人の資料。`sora-ichigo/personal`）の 2 つで、vault ごとに private の GitHub リポジトリにする。ghq からは `ghq.nix` でリンクする
 - 1 つのリポジトリにまとめない。AI エージェントがリポジトリを取ってきたときに、ほかの vault の中身で文脈が汚れないようにするため
 - `~/.obsidian/wantedly`（`sora-ichigo/wantedly`）は会社の資料。vault にはせず、ghq からのリンクだけ張る
-- プラグインと共通の設定は `config/obsidian/` に 1 か所だけ置き、`nix/programs/obsidian.nix` で各 vault の `.obsidian/` に `mkOutOfStoreSymlink` でリンクする。Obsidian が設定を書き戻すので、Nix store ではなく dotfiles の実ファイルを指す。vault を足すときは `obsidian.nix` の `vaults` に足す
-  - 共通: `plugins/`・`snippets/`・`themes/`・`hotkeys.json`・`appearance.json`・`community-plugins.json`・`core-plugins.json`・`types.json`・`page-preview.json`・`backlink.json`・`canvas.json`・`.obsidian.vimrc`（vault 直下）
-  - vault ごと（各 vault のリポジトリで管理）: 新規ノートの置き場所が vault で違う `app.json`（エディタの設定もここに入る）と、その vault のファイルを指す `bookmarks.json`・`graph.json`。`workspace.json` は git 管理しない
+- プラグインと共通の設定は `config/obsidian/` に 1 か所だけ置き、`nix/programs/obsidian.nix` で各 vault の `.obsidian/` に `mkOutOfStoreSymlink` でリンクする。Obsidian が設定を書き戻すので、Nix store ではなく dotfiles の実ファイルを指す。vault を足すときは `obsidian.nix` の `vaults` に、プラグインを足すときは `sharedConfigs` に足す
+  - 共通: `plugins/` の中のプラグイン（フォルダごと）・`snippets/`・`themes/`・`hotkeys.json`・`appearance.json`・`community-plugins.json`・`core-plugins.json`・`types.json`・`page-preview.json`・`backlink.json`・`canvas.json`・`.obsidian.vimrc`（vault 直下）
+  - vault ごと（各 vault のリポジトリで管理）: 新規ノートの置き場所が vault で違う `app.json`（エディタの設定もここに入る）、新しい図の置き場所が vault で違う Excalidraw の `plugins/obsidian-excalidraw-plugin/data.json`（本体の `main.js`・`manifest.json`・`styles.css` はファイルごとに共通のものへリンクする）、その vault のファイルを指す `bookmarks.json`・`graph.json`。`workspace.json` は git 管理しない
   - 各 vault の `.gitignore` で、共通設定のパス・`workspace.json`・`workspace-mobile.json`・`.trash/`・`.DS_Store` を除外する
-  - プラグインの設定（`plugins/*/data.json`）も共通なので、フォルダを指定する設定は vault ごとに変えられない。Excalidraw の図は `drawings/` に作る
-- memo は年で分ける。新規ノートは `inbox/` にでき、ノートは作った年のフォルダ（`2024/` など）、図は `drawings/`、使わなくなった daily などは `archive/` に置く。添付はノートと同じフォルダの下の `attachments/` に置く。テンプレートは使わない
+  - Excalidraw 以外のプラグインの設定（`plugins/*/data.json`）はフォルダごと共通なので、vault ごとには変えられない
+- memo は年で分ける。ノートと単独の図は作った年のフォルダ（`2024/` など）、ノートに埋め込む図はノートと同じフォルダの下の `attachments/`、使わなくなった daily などは `archive/` に置く。新規ノートと新しい図は今年のフォルダにできるので、年が変わったら memo の `app.json` の `newFileFolderPath` と Excalidraw の `data.json` の `folder` を新しい年に書き換える。personal の Excalidraw の `folder` は空（vault 直下）にしてあり、図はノートに埋め込むコマンドかフォルダの右クリックから作る。添付はノートと同じフォルダの下の `attachments/` に置く。テンプレートは使わない
 - Obsidian Sync は使わない。同期は Obsidian Git プラグイン（`plugins/obsidian-git/`）で、起動時と 5 分おきに pull し、編集が止まって 3 分たつと commit して、pull（rebase）してから push する
 - スマホには vault を置かない。スマホからは Claude アプリや GitHub アプリで GitHub 上のリポジトリを触る
 
