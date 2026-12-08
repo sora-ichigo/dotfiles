@@ -63,6 +63,7 @@ make brew
 - WezTerm・Obsidian・Chrome・Slack をワークスペース 1〜4 に振り分け、`alt-shift-a`（`config/.config/aerospace/arrange.sh`）で並べ直す
 - 外部ディスプレイがあるときは、2（Obsidian）と 4（Slack）を `workspace-to-monitor-force-assignment` でサブモニターに固定する。モニターが 1 枚のときは割り当てが一致せず、メインに表示される
 - モニターが 2 枚のときは Slack を 2 に移し、サブモニターで Obsidian と縦に並べる。ワークスペース 2 は起動時にメインモニター（横長）で作られて横並びになるため、縦長のサブモニターに合わせて `layout v_tiles` で縦並びにする。AeroSpace にはモニター数の条件もモニターの抜き差しを受け取るコールバックもないため、`config/.config/aerospace/place_slack.sh` を Slack のウィンドウが開いたとき（`on-window-detected`）と SketchyBar の `display_change` イベントで呼んで振り分ける
+- SketchyBar（`config/.config/sketchybar/`）は常には出さず、ワークスペースを切り替えたときだけ画面下の中央に chip として浮かべ、1.5 秒で隠す（`plugins/chip.sh`）。`alt-b` で出したままにでき、もう一度押すと隠す。フォーカスが変わっただけのときは出さない。バーの幅は中身に合わせて変わらないため、出すたびに画面幅とワークスペースの数から左右の `margin` を計算する。隠すときは `y_offset` で画面の外に出す。macOS 標準のメニューバーはコントロールセンター・通知センター・アプリのメニューを使うため残す
 
 ### tmux と WezTerm
 
@@ -88,7 +89,6 @@ make brew
 - セッション内の diff サイドバーは使わないため、`~/.claude.json` の `diffSidebarOpen` を `false` にして無効化している。`~/.claude.json` は Claude Code 自身が書き戻すので、`nix/programs/claude-code.nix` の `home.activation` でこのキーだけを書き換える
 - Claude Code 2.1.334 から 1M コンテキストのモデルでも約 400K で自動 compact が走るようになったため、`config/.claude/settings.json` の `env` で `CLAUDE_CODE_AUTO_COMPACT_WINDOW` を `1000000` にして 1M に戻している。この環境変数は `/autocompact` やモデルごとの設定より優先される
 - 応答完了（Stop）と入力待ち（Notification）の hook で `config/.claude/notify.sh` が terminal-notifier で macOS 通知を出す。応答完了の本文には最後の応答（`last_assistant_message`）の先頭 100 文字を使う。tmux 内で動いていれば、サブタイトルに tmux セッション名を出し、通知をクリックすると WezTerm が前面に出て通知元の pane に切り替わる。`claude agents` のバックグラウンドセッションは daemon 配下で動き `TMUX_PANE` を持たないため、`cwd` かその親ディレクトリで開いている pane を遷移先にする。claude が動いている pane をパスの近さより優先する。親ディレクトリの pane の `claude agents` からセッションを操作しているときに、同じリポジトリを開いた別の pane へ飛ばないようにするため。`cwd` が ghq 配下の symlink の実体（Obsidian vault 内のリポジトリなど）なら、ghq 側のパスでも pane を探す。環境変数 `CLAUDE_NTFY_TOPIC` があれば ntfy.sh にも送る。有効にするには 1Password にトピック名を保存して `config/secrets.json` に参照を足し、`make secrets` を実行する。トピック名を知っていれば誰でも購読できるため、推測されにくい文字列にする
-- SketchyBar（`config/.config/sketchybar/`）を画面左端の縦向きバーとして置く。macOS 標準のメニューバーはコントロールセンター・通知センター・アプリのメニューを使うため残す。
 - Hunk はセッションを閉じるとコメントが消えるため、拡張 `config/.config/hunk/extensions/notes-backup.ts` が `note_changed` イベントを受けるたびに、そのセッションのコメント全件を `~/.local/state/hunk/notes/<起動時刻>-<リポジトリ名>.json` に書き出す。拡張から引けるファイルの識別子は内容のハッシュのみのため、ファイルパスは Hunk の画面で書いたコメント（`note_created`）にだけ付く
 
 ### 導入していないツール

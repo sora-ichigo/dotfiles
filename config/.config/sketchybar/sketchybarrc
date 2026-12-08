@@ -7,19 +7,20 @@ APP_FONT="sketchybar-app-font:Regular:15.0"
 
 source "$CONFIG_DIR/colors.sh"
 
-sketchybar --bar position=left \
-  height=46 \
-  margin=6 \
-  y_offset=12 \
-  corner_radius=10 \
+sketchybar --bar position=bottom \
+  display=main \
+  height=36 \
+  margin=700 \
+  y_offset=-60 \
+  corner_radius=18 \
   color="$BAR_COLOR" \
   blur_radius=30 \
   border_width=0 \
-  padding_left=10 \
-  padding_right=10 \
-  shadow=off \
+  padding_left=8 \
+  padding_right=8 \
+  shadow=on \
   sticky=on \
-  topmost=off
+  topmost=window
 
 sketchybar --default updates=when_shown \
   icon.font="$FONT:Bold:15.0" \
@@ -31,27 +32,7 @@ sketchybar --default updates=when_shown \
   icon.padding_left=2 \
   icon.padding_right=2 \
   label.padding_left=2 \
-  label.padding_right=2 \
-  popup.background.color="$POPUP_BG_COLOR" \
-  popup.background.border_width=2 \
-  popup.background.border_color="$POPUP_BORDER_COLOR" \
-  popup.background.corner_radius=9 \
-  popup.background.shadow.drawing=on
-
-sketchybar --add item apple left \
-  --set apple icon= \
-  icon.font="$FONT:Bold:15.0" \
-  icon.color="$GREY" \
-  label.drawing=off \
-  click_script="sketchybar --set apple popup.drawing=toggle"
-
-for entry in "󰒓|Preferences|open -a 'System Settings'" "󰍉|Activity|open -a 'Activity Monitor'" "󰌾|Lock Screen|pmset displaysleepnow"; do
-  IFS='|' read -r icon label command <<<"$entry"
-  name="apple.${label// /_}"
-  sketchybar --add item "$name" popup.apple \
-    --set "$name" icon="$icon" label="$label" \
-    click_script="$command; sketchybar --set apple popup.drawing=off"
-done
+  label.padding_right=2
 
 for _ in $(seq 60); do
   workspaces=$(aerospace list-workspaces --all 2>/dev/null) && [ -n "$workspaces" ] && break
@@ -60,14 +41,15 @@ done
 
 sketchybar --add event aerospace_workspace_change
 for sid in $workspaces; do
-  sketchybar --add item "space.$sid" left \
+  sketchybar --add item "space.$sid" center \
     --set "space.$sid" icon="$sid" \
     icon.font="$FONT:Bold:12.0" \
     label.font="$APP_FONT" \
     padding_left=2 \
     padding_right=2 \
-    icon.padding_left=4 \
-    label.padding_left=0 \
+    icon.padding_left=8 \
+    label.padding_left=2 \
+    label.padding_right=6 \
     background.color="$ITEM_BG_COLOR" \
     background.corner_radius=8 \
     background.height=26 \
@@ -88,11 +70,10 @@ sketchybar --add item display left \
   updates=on \
   script="sleep 1; $HOME/.config/aerospace/place_slack.sh"
 
-sketchybar --add item front_app left \
-  --subscribe front_app front_app_switched \
-  --set front_app icon.font="$APP_FONT" \
-  icon.color="$DIM" \
-  label.drawing=off \
-  script="$PLUGIN_DIR/front_app.sh"
+sketchybar --add item chip left \
+  --subscribe chip aerospace_workspace_change \
+  --set chip drawing=off \
+  updates=on \
+  script="$PLUGIN_DIR/chip.sh"
 
 sketchybar --update
