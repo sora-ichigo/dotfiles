@@ -10,8 +10,6 @@ export GREY=0xff6c7086
 export DIM=0xb3cdd6f4
 export TRANSPARENT=0x00000000
 
-export BAR_COLOR=0x660a1a2f
+export BAR_COLOR=0xb30a1a2f
 export ITEM_BG_COLOR=0x80313244
 export ACCENT_COLOR=$BLUE
-export POPUP_BG_COLOR=0xff0a1a2f
-export POPUP_BORDER_COLOR=$BLUE
