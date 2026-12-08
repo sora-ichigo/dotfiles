@@ -96,6 +96,13 @@ reset
 ARG= chip env SENDER=aerospace_workspace_change FAKE_WINDOWS='1|WezTerm\n'
 assert_eq "フォーカスが変わっただけなら出さない" "$(log)" ""
 
+echo "chip: ウィンドウの移動"
+reset
+ARG=show chip env FAKE_WINDOWS='1|WezTerm\n'
+assert_contains "移動したら chip を出す" "$(log)" "y_offset=10"
+sleep 0.6
+assert_contains "移動して出したときもしばらくたったら隠す" "$(log)" "y_offset=-60"
+
 echo "chip: 続けて切り替える"
 reset
 DURATION=0.5 changed

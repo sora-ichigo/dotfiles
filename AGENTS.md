@@ -63,7 +63,7 @@ make brew
 - WezTerm・Obsidian・Chrome・Slack をワークスペース 1〜4 に振り分け、`alt-shift-a`（`config/.config/aerospace/arrange.sh`）で並べ直す
 - 外部ディスプレイがあるときは、2（Obsidian）と 4（Slack）を `workspace-to-monitor-force-assignment` でサブモニターに固定する。モニターが 1 枚のときは割り当てが一致せず、メインに表示される
 - モニターが 2 枚のときは Slack を 2 に移し、サブモニターで Obsidian と縦に並べる。ワークスペース 2 は起動時にメインモニター（横長）で作られて横並びになるため、縦長のサブモニターに合わせて `layout v_tiles` で縦並びにする。AeroSpace にはモニター数の条件もモニターの抜き差しを受け取るコールバックもないため、`config/.config/aerospace/place_slack.sh` を Slack のウィンドウが開いたとき（`on-window-detected`）と SketchyBar の `display_change` イベントで呼んで振り分ける
-- SketchyBar（`config/.config/sketchybar/`）は常には出さず、ワークスペースを切り替えたときだけ画面下の中央に chip として浮かべ、1.5 秒で隠す（`plugins/chip.sh`）。`alt-b` で出したままにでき、もう一度押すと隠す。フォーカスが変わっただけのときは出さない。バーの幅は中身に合わせて変わらないため、出すたびに画面幅とワークスペースの数から左右の `margin` を計算する。隠すときは `y_offset` で画面の外に出す。macOS 標準のメニューバーはコントロールセンター・通知センター・アプリのメニューを使うため残す
+- SketchyBar（`config/.config/sketchybar/`）は常には出さず、ワークスペースを切り替えたときと、`alt-shift-数字` でウィンドウを別のワークスペースに移したときだけ画面下の中央に chip として浮かべ、1.5 秒で隠す（`plugins/chip.sh`）。`alt-b` で出したままにでき、もう一度押すと隠す。フォーカスが変わっただけのときは出さない。バーの幅は中身に合わせて変わらないため、出すたびに画面幅とワークスペースの数から左右の `margin` を計算する。隠すときは `y_offset` で画面の外に出す。macOS 標準のメニューバーはコントロールセンター・通知センター・アプリのメニューを使うため残す
 
 ### tmux と WezTerm
 
