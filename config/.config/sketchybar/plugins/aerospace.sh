@@ -15,12 +15,12 @@ for sid in $(aerospace list-workspaces --all); do
     [ "$ws" = "$sid" ] && [ -n "$app" ] || continue
     [ -n "${SPACE_ICON_LIMIT:-}" ] && [ "$count" -ge "$SPACE_ICON_LIMIT" ] && break
     __icon_map "$app"
-    icons+="$icon_result "
+    icons+="$icon_result"
     count=$((count + 1))
   done <<<"$windows"
 
   font="sketchybar-app-font:Regular:15.0"
-  [ "$count" -ge 2 ] && font="sketchybar-app-font:Regular:13.0"
+  [ "$count" -ge 2 ] && font="sketchybar-app-font:Regular:12.0"
 
   if [ "$sid" = "$focused" ]; then
     args+=(--set "space.$sid" drawing=on background.drawing=on icon.color="$ACCENT_COLOR" label="$icons" label.font="$font")
