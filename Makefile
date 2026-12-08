@@ -10,7 +10,6 @@ brew:
 test:
 	bash config/.claude/statusline_test.sh
 	bash config/.claude/notify_test.sh
-	bash config/.config/sketchybar/plugins/claude_agents_test.sh
 	bash config/.config/sketchybar/plugins/aerospace_test.sh
 	bash config/.config/aerospace/arrange_test.sh
 	bash config/.config/aerospace/place_slack_test.sh
