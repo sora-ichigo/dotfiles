@@ -18,7 +18,7 @@ margin() {
 }
 
 show() {
-  sketchybar --bar margin="$(margin)" --animate sin 12 --bar y_offset="$SHOWN"
+  sketchybar --bar margin="$(margin)" --animate sin 5 --bar y_offset="$SHOWN"
 }
 
 hide() {
