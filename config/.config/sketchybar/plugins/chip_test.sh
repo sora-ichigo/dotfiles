@@ -89,6 +89,7 @@ reset
 changed
 assert_contains "切り替えたら chip を出す" "$(log)" "y_offset=10"
 assert_not_contains "出した直後は隠さない" "$(log)" "y_offset=-60"
+assert_eq "出すときは 5 フレームですばやく動かす" "$(log | grep -A2 -- '^--animate$' | head -3 | tr '\n' ' ')" "--animate sin 5 "
 sleep 0.6
 assert_contains "しばらくたったら隠す" "$(log)" "y_offset=-60"
 
