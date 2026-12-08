@@ -8,24 +8,24 @@ APP_FONT="sketchybar-app-font:Regular:15.0"
 source "$CONFIG_DIR/colors.sh"
 
 sketchybar --bar position=left \
-  height=56 \
+  height=40 \
   margin=6 \
   y_offset=12 \
-  corner_radius=12 \
+  corner_radius=10 \
   color="$BAR_COLOR" \
-  border_width=1 \
-  border_color="$BAR_BORDER_COLOR" \
-  padding_left=12 \
-  padding_right=12 \
-  shadow=on \
+  blur_radius=30 \
+  border_width=0 \
+  padding_left=10 \
+  padding_right=10 \
+  shadow=off \
   sticky=on \
   topmost=off
 
 sketchybar --default updates=when_shown \
   icon.font="$FONT:Bold:15.0" \
-  icon.color="$WHITE" \
+  icon.color="$DIM" \
   label.font="$FONT:Bold:13.0" \
-  label.color="$WHITE" \
+  label.color="$DIM" \
   padding_left=6 \
   padding_right=6 \
   icon.padding_left=2 \
@@ -40,8 +40,8 @@ sketchybar --default updates=when_shown \
 
 sketchybar --add item apple left \
   --set apple icon= \
-  icon.font="$FONT:Bold:18.0" \
-  icon.color="$GREEN" \
+  icon.font="$FONT:Bold:15.0" \
+  icon.color="$GREY" \
   label.drawing=off \
   click_script="sketchybar --set apple popup.drawing=toggle"
 
@@ -87,7 +87,7 @@ sketchybar --add item display left \
 sketchybar --add item front_app left \
   --subscribe front_app front_app_switched \
   --set front_app icon.font="$APP_FONT" \
-  icon.color="$ORANGE" \
+  icon.color="$DIM" \
   label.drawing=off \
   script="$PLUGIN_DIR/front_app.sh"
 
@@ -95,7 +95,7 @@ sketchybar --add event claude_agents_update \
   --add item claude center \
   --subscribe claude claude_agents_update \
   --set claude icon=󰚩 \
-  icon.font="$FONT:Bold:18.0" \
+  icon.font="$FONT:Bold:15.0" \
   icon.color="$GREY" \
   label.font="$FONT:Bold:11.0" \
   popup.align=center \
