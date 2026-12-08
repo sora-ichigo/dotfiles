@@ -95,18 +95,4 @@ sketchybar --add item front_app left \
   label.drawing=off \
   script="$PLUGIN_DIR/front_app.sh"
 
-sketchybar --add event claude_agents_update \
-  --add item claude center \
-  --subscribe claude claude_agents_update \
-  --set claude icon=󰚩 \
-  icon.font="$FONT:Bold:15.0" \
-  icon.color="$GREY" \
-  label.font="$FONT:Bold:11.0" \
-  popup.align=center \
-  popup.height=26 \
-  click_script="sketchybar --set claude popup.drawing=toggle --trigger claude_agents_update" \
-  update_freq=15 \
-  updates=on \
-  script="CLAUDE_AGENTS_COMPACT=1 $PLUGIN_DIR/claude_agents.sh"
-
 sketchybar --update
