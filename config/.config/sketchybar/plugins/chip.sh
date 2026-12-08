@@ -35,8 +35,8 @@ toggle)
     show
   fi
   ;;
-aerospace_workspace_change)
-  [ -n "${FOCUSED_WORKSPACE:-}" ] || exit 0
+aerospace_workspace_change | show)
+  [ "${1:-}" = show ] || [ -n "${FOCUSED_WORKSPACE:-}" ] || exit 0
   [ -f "$STATE_DIR/pinned" ] && exit 0
   token="$$-$RANDOM"
   echo "$token" >"$STATE_DIR/token"
