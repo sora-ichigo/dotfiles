@@ -18,7 +18,7 @@ sketchybar --bar position=bottom \
   border_width=0 \
   padding_left=8 \
   padding_right=8 \
-  shadow=on \
+  shadow=off \
   sticky=on \
   topmost=window
 
