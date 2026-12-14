@@ -22,10 +22,7 @@
 ## Development
 
 - Prefer existing solutions (code in the repository, library and framework APIs) over writing your own
-- Follow TDD by default:
-  1. Write only the tests first, based on the expected inputs and outputs, run them, and confirm they fail
-  2. Commit once the tests are confirmed correct
-  3. Implement until all tests pass, without changing the tests
+- Every behavior change comes with tests that pin down the expected inputs and outputs and that pass. A test that would also pass without the change proves nothing. Never weaken a test to make it pass
 
 ## Rex
 
