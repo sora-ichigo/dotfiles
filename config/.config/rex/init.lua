@@ -1,1 +1,7 @@
-
+rex.bind("ctrl+t>v", "pane.split.right")
+rex.bind("ctrl+t>shift+\\", "pane.split.right")
+rex.bind("ctrl+t>-", "pane.split.down")
+rex.bind("ctrl+t>h", "pane.focus.left")
+rex.bind("ctrl+t>j", "pane.focus.down")
+rex.bind("ctrl+t>k", "pane.focus.up")
+rex.bind("ctrl+t>l", "pane.focus.right")
