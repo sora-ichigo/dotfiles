@@ -54,8 +54,8 @@ check() {
 
 echo "arrange.sh"
 
-run '10 com.github.wez.wezterm 4\n20 md.obsidian 2\n11 com.github.wez.wezterm 1\n31 com.google.Chrome 1\n40 com.tinyspeck.slackmacgap 2\n'
-check "WezTerm を 1、Obsidian を 2、Chrome を 3、Slack を 4 に移す" \
+run '10 com.superlogical.rex 4\n20 md.obsidian 2\n11 com.superlogical.rex 1\n31 com.google.Chrome 1\n40 com.tinyspeck.slackmacgap 2\n'
+check "Rex を 1、Obsidian を 2、Chrome を 3、Slack を 4 に移す" \
   "$(printf '%s\n' \
     'move-node-to-workspace --window-id 10 1' \
     'move-node-to-workspace --window-id 20 2' \
@@ -66,7 +66,7 @@ check "WezTerm を 1、Obsidian を 2、Chrome を 3、Slack を 4 に移す" \
 check "起動済みのアプリは起動しない" "" "$(log open)"
 check "SketchyBar を更新する" "--trigger aerospace_workspace_change" "$(log sketchybar)"
 
-run '10 com.github.wez.wezterm 1\n30 com.amazon.Lassen 1\n33 com.apple.finder 4\n32 com.hnc.Discord 6\n20 md.obsidian 2\n31 com.google.Chrome 3\n40 com.tinyspeck.slackmacgap 4\n'
+run '10 com.superlogical.rex 1\n30 com.amazon.Lassen 1\n33 com.apple.finder 4\n32 com.hnc.Discord 6\n20 md.obsidian 2\n31 com.google.Chrome 3\n40 com.tinyspeck.slackmacgap 4\n'
 check "1〜4 にある他のアプリを 5 に追い出し、それ以外のワークスペースのアプリは動かさない" \
   "$(printf '%s\n' \
     'move-node-to-workspace --window-id 10 1' \
@@ -77,7 +77,7 @@ check "1〜4 にある他のアプリを 5 に追い出し、それ以外のワ�
     'move-node-to-workspace --window-id 40 4')" \
   "$(log aerospace)"
 
-run '10 com.github.wez.wezterm 1\n20 md.obsidian 2\n31 com.google.Chrome 3\n40 com.tinyspeck.slackmacgap 4\n33 com.apple.finder 4\n' 2
+run '10 com.superlogical.rex 1\n20 md.obsidian 2\n31 com.google.Chrome 3\n40 com.tinyspeck.slackmacgap 4\n33 com.apple.finder 4\n' 2
 check "モニターが 2 枚なら Slack を Obsidian と同じ 2 に移して縦に並べ、1〜4 にある他のアプリは 5 に追い出す" \
   "$(printf '%s\n' \
     'move-node-to-workspace --window-id 10 1' \
@@ -90,11 +90,11 @@ check "モニターが 2 枚なら Slack を Obsidian と同じ 2 に移して�
 
 run '30 com.amazon.Lassen 1\n'
 check "起動していないアプリを起動する" \
-  "$(printf '%s\n' '-g -b com.github.wez.wezterm' '-g -b md.obsidian' '-g -b com.google.Chrome' '-g -b com.tinyspeck.slackmacgap')" \
+  "$(printf '%s\n' '-g -b com.superlogical.rex' '-g -b md.obsidian' '-g -b com.google.Chrome' '-g -b com.tinyspeck.slackmacgap')" \
   "$(log open)"
 
 run '20 md.obsidian 2\n31 com.google.Chrome 3\n40 com.tinyspeck.slackmacgap 4\n'
-check "起動していないアプリだけを起動する" "-g -b com.github.wez.wezterm" "$(log open)"
+check "起動していないアプリだけを起動する" "-g -b com.superlogical.rex" "$(log open)"
 
 echo
 echo "$PASS passed, $FAIL failed"
