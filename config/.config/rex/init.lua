@@ -5,6 +5,7 @@ rex.bind("ctrl+t>h", "pane.focus.left")
 rex.bind("ctrl+t>j", "pane.focus.down")
 rex.bind("ctrl+t>k", "pane.focus.up")
 rex.bind("ctrl+t>l", "pane.focus.right")
+rex.bind("ctrl+t>c", "client.tab.new")
 
 local home = os.getenv("HOME")
 local path = home .. "/.local/share/aquaproj-aqua/bin:/opt/homebrew/bin:/usr/bin:/bin"
