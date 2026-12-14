@@ -72,7 +72,7 @@ make brew
 ### Rex
 
 - Superlogical の Rex（libghostty ベースのターミナル）を `Brewfile` の cask `rex-app` で入れる。設定は `config/.config/rex/init.lua`（Lua）を `nix/programs/rex.nix` で `~/.config/rex/init.lua` にリンクする。Rex は設定ファイルの変更を監視しないため、`home.activation` で `rex config reload` を呼ぶ
-- ペインの分割と移動は tmux と同じキーにする。prefix の `Ctrl-t` に続けて、`v`・`|` で左右、`-` で上下に分割し、`h`・`j`・`k`・`l` で移動し、`c` で新しいタブを開く。Rex の中で tmux を動かすと prefix を Rex が先に取るため、Rex では tmux を使わない。`|` は `Shift-\` と書く（`|` のままだと読み込みエラーになる）。書き換えたら `rex config check <path>` で確かめる
+- ペインの分割と移動は tmux と同じキーにする。prefix の `Ctrl-t` に続けて、`v`・`|` で左右、`-` で上下に分割し、`h`・`j`・`k`・`l` で移動し、`c` で新しいタブを開き、`L` で直前に見ていた場所に戻る（`client.navigate.back`）。Rex の中で tmux を動かすと prefix を Rex が先に取るため、Rex では tmux を使わない。`|` は `Shift-\` と書く（`|` のままだと読み込みエラーになる）。書き換えたら `rex config check <path>` で確かめる
 - セッションはリポジトリごとに分ける。`Ctrl-t` → `T`（コマンドパレットでは「Open Repository…」）で、ghq のリポジトリを Rex の選択画面（`rex.ui.pick`）に出し（tmux の sesh と同じく `-worktrees/` は除く）、リポジトリ名と同じラベルのセッションがあればそこへ移り、なければ `session.create` で作って移る。すべて `init.lua` のアクションの中で動かす。`rex.exec` は `~/.zshrc` を読まないため、aqua の `ghq` が見つかるよう PATH を渡す。`rex.ui.pick` はキーかコマンドパレットから動かしたアクションの中でしか使えず、CLI から呼んでも一覧は出ない
 - Rex を Claude Code と Codex から操作する skill は `config/agents/skills/rex/` に置く。`rex skill setup` は `~/.claude/skills` と `~/.claude/settings.json` に書き込もうとするが、どちらも Nix store へのリンクで書き込めないため使わない。skill は Rex の CLI が出す手引きを読ませるだけの短いもので、手引きは Rex を更新すると新しくなる。Rex の環境をセッションの始めに伝える hook は `config/.claude/settings.json` の `SessionStart` に書く
 
