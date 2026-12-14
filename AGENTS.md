@@ -72,6 +72,7 @@ make brew
 ### Rex
 
 - Superlogical の Rex（libghostty ベースのターミナル）を `Brewfile` の cask `rex-app` で入れる。設定は `config/.config/rex/init.lua`（Lua）を `nix/programs/rex.nix` で `~/.config/rex/init.lua` にリンクする。Rex は設定ファイルの変更を監視しないため、`home.activation` で `rex config reload` を呼ぶ
+- ペインの分割と移動は tmux と同じキーにする。prefix の `Ctrl-t` に続けて、`v`・`|` で左右、`-` で上下に分割し、`h`・`j`・`k`・`l` で移動する。Rex の中で tmux を動かすと prefix を Rex が先に取るため、Rex では tmux を使わない。`|` は `Shift-\` と書く（`|` のままだと読み込みエラーになる）。書き換えたら `rex config check <path>` で確かめる
 - Rex を Claude Code と Codex から操作する skill は `config/agents/skills/rex/` に置く。`rex skill setup` は `~/.claude/skills` と `~/.claude/settings.json` に書き込もうとするが、どちらも Nix store へのリンクで書き込めないため使わない。skill は Rex の CLI が出す手引きを読ませるだけの短いもので、手引きは Rex を更新すると新しくなる。Rex の環境をセッションの始めに伝える hook は `config/.claude/settings.json` の `SessionStart` に書く
 
 ### 日本語入力（macSKK）
