@@ -26,3 +26,10 @@
   1. Write only the tests first, based on the expected inputs and outputs, run them, and confirm they fail
   2. Commit once the tests are confirmed correct
   3. Implement until all tests pass, without changing the tests
+
+## Rex
+
+- When running inside Rex (`REX_BLOCK` is set), run long-running or noteworthy commands (tests, builds, dev servers, log tails, watchers) in a Rex split pane or tab instead of a background shell, so the user can watch them. Use the `rex` skill
+  - Split beside your own pane with `rex split -b "$REX_BLOCK" --focus=false`, or open a tab with `rex window new NAME --focus=false` when the pane would get too narrow
+  - Give each pane a `--label`, pass `--keep-open` when the user should read the result, and read output with `rex capture`
+  - Close panes and tabs you opened once they are no longer needed, but leave running servers and anything the user is watching
