@@ -14,6 +14,7 @@
     ./programs/claude-code.nix
     ./programs/codex.nix
     ./programs/wezterm.nix
+    ./programs/rex.nix
     ./programs/aerospace.nix
     ./programs/git-worktree-runner.nix
     ./programs/lazygit.nix

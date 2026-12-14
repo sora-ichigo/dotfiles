@@ -69,6 +69,10 @@ make brew
 
 - tmux は WezTerm を自動検出して左右マージン（`margins`）を使った部分スクロールを有効にするが、WezTerm 20240203 はこれを正しく描画できず、左右に分割した画面でスクロールすると古い文字が残る。`nix/programs/tmux.nix` の `terminal-overrides` でマージン関連の機能（`Cmg`・`Clmg`・`Dsmg`・`Enmg`）を外している
 
+### Rex
+
+- Superlogical の Rex（libghostty ベースのターミナル）を `Brewfile` の cask `rex-app` で入れる。設定は `config/.config/rex/init.lua`（Lua）を `nix/programs/rex.nix` で `~/.config/rex/init.lua` にリンクする。Rex は設定ファイルの変更を監視しないため、`home.activation` で `rex config reload` を呼ぶ
+
 ### 日本語入力（macSKK）
 
 - macSKK は `Brewfile` の cask で入れ、辞書は `nix/programs/macskk.nix` の `home.activation` でコンテナ内の辞書フォルダにコピーする。サンドボックス内で動くため、Nix store へのシンボリックリンクではなく実ファイルとして置く。同じフォルダには macSKK がユーザー辞書を書き込む
