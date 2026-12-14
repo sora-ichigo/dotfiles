@@ -18,6 +18,7 @@ rex.action{
         flavor = "com.superlogical.terminal.shell",
         options = {
           command = { "sh", "-c", 'exec "$HOME/.config/rex/open_repo.sh"' },
+          interactive = true,
           env = { REX_CLIENT = ctx.client_id },
         },
       },
