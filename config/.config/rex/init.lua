@@ -7,6 +7,7 @@ rex.bind("ctrl+t>k", "pane.focus.up")
 rex.bind("ctrl+t>l", "pane.focus.right")
 rex.bind("ctrl+t>c", "client.tab.new")
 rex.bind("ctrl+t>shift+l", "client.navigate.back")
+rex.bind("ctrl+t>z", "pane.zoom")
 rex.bind("ctrl+t>[", "pane.copy_mode.enter")
 
 local home = os.getenv("HOME")
