@@ -84,6 +84,12 @@ make brew
 - macOS はほかのアプリのコンテナへのターミナルからの書き込みを拒否するため、ターミナルにフルディスクアクセスが無いとコピーは失敗する。失敗しても activation は止めず警告だけ出すので、その場合は Finder で辞書フォルダにコピーする
 - WezTerm は初期設定だと Ctrl 付きのキーを日本語入力に渡さず、`Ctrl-j` が Claude Code などに取られてひらがなモードに戻れない。`macos_forward_to_ime_modifier_mask` に `CTRL` を足して macSKK に先に渡す。zsh で `Ctrl-j` に割り当てていた `select_worktree` は `Ctrl-s` に移し、`Ctrl-s` で端末の出力が止まらないよう `no_flow_control` にしている
 
+### キーボード（Keychron K7 Max）
+
+- Mac と Galaxy Z Fold の両方で使うため、Karabiner ではなく Keychron Launcher（https://launcher.keychron.com ）でキーボード本体にキーマップを書き込む。Karabiner の設定は内蔵キーボードなど別のキーボード用で、K7 Max は対象にしない（二重に変換されるため）
+- 側面の OS スイッチでレイヤーが切り替わる。Mac 側（レイヤー 0）を Mac、Win 側（レイヤー 1）を Fold で使う。どちらも Caps Lock を左 Ctrl、スペースの左隣を英数（`KC_LNG2`）、右隣を単押しでかな（`KC_LNG1`）、押しながらで左 Option にする。右隣は QMK の Mod-Tap（`LALT_T(KC_LNG1)`）で、Launcher では Custom の Any に `0x2490` と入力する。左下は Mac では左 Cmd、Fold では左 Ctrl にし、コピーなどを同じ指の位置で押せるようにする
+- `config/keychron/k7-max.json` は Launcher の Export で書き出したバックアップ。`make nix` では反映されない。変えるときは USB でつないで Launcher で書き換え、Export し直して置き換える。戻すときは Import する
+
 ### AI コーディングエージェントの設定
 
 - Claude Code と Codex で指示と skills を共通にし、`config/agents/` に置く
