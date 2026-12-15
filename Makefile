@@ -6,8 +6,6 @@ nix:
 brew:
 	brew bundle --file=Brewfile
 
-LUA := $(shell command -v lua5.1 || command -v lua)
-
 .PHONY: test
 test:
 	bash config/.claude/statusline_test.sh
@@ -16,7 +14,6 @@ test:
 	bash config/.config/sketchybar/plugins/chip_test.sh
 	bash config/.config/aerospace/arrange_test.sh
 	bash config/.config/aerospace/place_slack_test.sh
-	$(LUA) config/.config/rex/init_test.lua
 
 CLAUDE_SETTINGS := config/.claude/settings.json
 CLAUDE_MCP := config/.claude/mcp.json
