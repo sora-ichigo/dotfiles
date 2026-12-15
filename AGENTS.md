@@ -87,7 +87,11 @@ make brew
 ### キーボード（Keychron K7 Max）
 
 - Mac と Galaxy Z Fold の両方で使うため、Karabiner ではなく Keychron Launcher（https://launcher.keychron.com ）でキーボード本体にキーマップを書き込む。Karabiner の設定は内蔵キーボードなど別のキーボード用で、K7 Max は対象にしない（二重に変換されるため）
-- 側面の OS スイッチでレイヤーが切り替わる。Mac 側（レイヤー 0）を Mac、Win 側（レイヤー 1）を Fold で使う。どちらも Caps Lock を左 Ctrl、スペースの左隣を英数（`KC_LNG2`）、右隣を単押しでかな（`KC_LNG1`）、押しながらで左 Option にする。右隣は QMK の Mod-Tap（`LALT_T(KC_LNG1)`）で、Launcher では Custom の Any に `0x2490` と入力する。左下は Mac では左 Cmd、Fold では左 Ctrl にし、コピーなどを同じ指の位置で押せるようにする
+- 側面の OS スイッチは、Mac でも Fold でも Mac 側（レイヤー 0）にしておく。接続先を切り替えるたびにスイッチを触らずに済み、キーの位置も変わらない
+- Caps Lock を左 Ctrl、左下を左 Cmd、スペースの左隣を英数（`KC_LNG2`）、右隣を単押しでかな（`KC_LNG1`）、押しながらで左 Option にする。右隣は QMK の Mod-Tap（`LALT_T(KC_LNG1)`）で、Launcher では Custom の Any に `0x2490` と入力する
+- Android のコピーや貼り付けは Ctrl を使うため、Fold では Caps Lock + `C` / `V` で押す。左下は Win キーとして届き、`/` と押すとショートカット一覧が開く
+- Win 側（レイヤー 1）は普段使わない。左下が左 Ctrl、左 Option の位置が Win になるほかは Mac 側と同じ
+- `Fn2`（スペースの 3 つ右）+ `W` で `Alt+F4`（`LALT(KC_F4)`、`0x043D`）を送り、Fold で今のアプリを閉じる。`Fn2` のレイヤー（レイヤー 4）は Mac 側と Win 側で共通
 - `config/keychron/k7-max.json` は Launcher の Export で書き出したバックアップ。`make nix` では反映されない。変えるときは USB でつないで Launcher で書き換え、Export し直して置き換える。戻すときは Import する
 
 ### AI コーディングエージェントの設定
