@@ -15,8 +15,6 @@
     ./programs/codex.nix
     ./programs/wezterm.nix
     ./programs/rex.nix
-    ./programs/btop.nix
-    ./programs/gh-dash.nix
     ./programs/aerospace.nix
     ./programs/git-worktree-runner.nix
     ./programs/lazygit.nix
@@ -52,7 +50,6 @@
     nnn
     zoxide
     awscli2
-    lua5_1
     luarocks
     libpq
     redis
