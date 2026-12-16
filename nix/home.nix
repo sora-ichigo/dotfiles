@@ -13,13 +13,10 @@
     ./programs/direnv.nix
     ./programs/claude-code.nix
     ./programs/codex.nix
-    ./programs/wezterm.nix
     ./programs/rex.nix
     ./programs/aerospace.nix
     ./programs/git-worktree-runner.nix
     ./programs/lazygit.nix
-    ./programs/hunk.nix
-    ./programs/crit.nix
     ./programs/redis.nix
     ./programs/chrome.nix
     ./programs/ghq.nix
@@ -47,14 +44,11 @@
     delta
     coreutils
     libffi
-    nnn
     zoxide
     awscli2
-    luarocks
     libpq
     redis
     ghq
-    fvm
     uv
     google-cloud-sdk
     cloudflared

@@ -71,7 +71,6 @@ in
 
     extraConfig = ''
       set -ag terminal-overrides ",xterm-256color:RGB"
-      set -ag terminal-overrides ",*:Cmg@:Clmg@:Dsmg@:Enmg@"
 
       set -g status-position "top"
       set -g status-justify "left"
@@ -116,8 +115,6 @@ in
       bind -T session 9 run-shell "${switchSessionScript} 9"
       bind S choose-tree -Zs
 
-      bind T run-shell "sesh connect \"\$({ sesh list -i; ghq list -p | grep -v -- '-worktrees/' | sed \"s|^\$HOME|~|\"; } | awk '!seen[\$NF]++' | fzf-tmux -p 60%,60% --ansi --no-sort --reverse --border-label ' sesh ' --color=bg:-1,bg+:-1,gutter:-1,hl:#cba6f7,hl+:#cba6f7:bold,fg:#cdd6f4,fg+:#cdd6f4:bold,prompt:#89b4fa,pointer:#f38ba8,marker:#a6e3a1,border:#89b4fa,label:#89b4fa)\""
-
       bind h select-pane -L
       bind j select-pane -D
       bind k select-pane -U
@@ -133,6 +130,4 @@ in
       bind-key C-p paste-buffer
     '';
   };
-
-  home.packages = [ pkgs.sesh ];
 }

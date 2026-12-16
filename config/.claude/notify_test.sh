@@ -94,14 +94,14 @@ assert_contains "タイトルにプロジェクト名を含む" "$(log terminal-
 echo "tmux"
 run '{"hook_event_name":"Stop","cwd":"/tmp/qux"}' "" "%12"
 assert_contains "クリックで元の pane に切り替える" "$(log terminal-notifier)" "$WORKDIR/bin/tmux switch-client -t %12"
-assert_contains "クリックで WezTerm を前面に出す" "$(log terminal-notifier)" "com.github.wez.wezterm"
+assert_not_contains "クリック時の通知にターミナルアプリを指定しない" "$(log terminal-notifier)" "-activate"
 assert_contains "サブタイトルに tmux セッション名を出す" "$(log terminal-notifier)" "$(printf -- '-subtitle\nmysession')"
 run '{"hook_event_name":"Stop","cwd":"/tmp/qux"}'
 assert_not_contains "tmux 外ではクリック時のコマンドを付けない" "$(log terminal-notifier)" "-execute"
 panes='%1\t/Users/me\tzsh\n%2\t/Users/me/repo\tzsh\n%3\t/Users/me/repo\t2.1.285\n%4\t/Users/me/other\t2.1.285\n'
 run '{"hook_event_name":"Stop","cwd":"/Users/me/repo/.claude/worktrees/x"}' "" "" "$panes"
 assert_contains "TMUX_PANE が無ければ cwd を含む claude の pane に切り替える" "$(log terminal-notifier)" "switch-client -t %3"
-assert_contains "TMUX_PANE が無くても WezTerm を前面に出す" "$(log terminal-notifier)" "com.github.wez.wezterm"
+assert_not_contains "cwd から pane を探した場合もターミナルアプリを指定しない" "$(log terminal-notifier)" "-activate"
 run '{"hook_event_name":"Stop","cwd":"/Users/me/repo"}' "" "%0" "$panes"
 assert_contains "存在しない TMUX_PANE なら cwd から pane を探す" "$(log terminal-notifier)" "switch-client -t %3"
 run '{"hook_event_name":"Stop","cwd":"/Users/me/repo2"}' "" "" '%1\t/Users/me\tzsh\n%5\t/Users/me/repo\t2.1.285\n'

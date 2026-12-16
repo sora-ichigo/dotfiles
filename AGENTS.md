@@ -65,15 +65,11 @@ make brew
 - モニターが 2 枚のときは Slack を 2 に移し、サブモニターで Obsidian と縦に並べる。ワークスペース 2 は起動時にメインモニター（横長）で作られて横並びになるため、縦長のサブモニターに合わせて `layout v_tiles` で縦並びにする。AeroSpace にはモニター数の条件もモニターの抜き差しを受け取るコールバックもないため、`config/.config/aerospace/place_slack.sh` を Slack のウィンドウが開いたとき（`on-window-detected`）と SketchyBar の `display_change` イベントで呼んで振り分ける
 - SketchyBar（`config/.config/sketchybar/`）は常には出さず、ワークスペースを切り替えたときと、`alt-shift-数字` でウィンドウを別のワークスペースに移したときだけ画面下の中央に chip として浮かべ、1.5 秒で隠す（`plugins/chip.sh`）。`alt-b` で出したままにでき、もう一度押すと隠す。フォーカスが変わっただけのときは出さない。バーの幅は中身に合わせて変わらないため、出すたびに画面幅とワークスペースの数から左右の `margin` を計算する。隠すときは `y_offset` で画面の外に出す。macOS 標準のメニューバーはコントロールセンター・通知センター・アプリのメニューを使うため残す
 
-### tmux と WezTerm
-
-- tmux は WezTerm を自動検出して左右マージン（`margins`）を使った部分スクロールを有効にするが、WezTerm 20240203 はこれを正しく描画できず、左右に分割した画面でスクロールすると古い文字が残る。`nix/programs/tmux.nix` の `terminal-overrides` でマージン関連の機能（`Cmg`・`Clmg`・`Dsmg`・`Enmg`）を外している
-
 ### Rex
 
 - Superlogical の Rex（libghostty ベースのターミナル）を `Brewfile` の cask `rex-app` で入れる。設定は `config/.config/rex/init.lua`（Lua）を `nix/programs/rex.nix` で `~/.config/rex/init.lua` にリンクする。Rex は設定ファイルの変更を監視しないため、`home.activation` で `rex config reload` を呼ぶ
 - ペインの分割と移動は tmux と同じキーにする。prefix の `Ctrl-t` に続けて、`v`・`|` で左右、`-` で上下に分割し、`h`・`j`・`k`・`l` で移動し、`z` でペインを一時的に最大化し（もう一度押すと戻る）、`c` で新しいタブを開き、`L` で直前に見ていた場所に戻り（`client.navigate.back`）、`[` で copy mode に入る（`pane.copy_mode.enter`）。Rex の中で tmux を動かすと prefix を Rex が先に取るため、Rex では tmux を使わない。`|` は `Shift-\` と書く（`|` のままだと読み込みエラーになる）。書き換えたら `rex config check <path>` で確かめる
-- セッションはリポジトリごとに分ける。`Ctrl-t` → `T`（コマンドパレットでは「Open Repository…」）で、ghq のリポジトリを Rex の選択画面（`rex.ui.pick`）に出し（tmux の sesh と同じく `-worktrees/` は除く）、リポジトリ名と同じラベルのセッションがあればそこへ移り、なければ `session.create` で作って移る。すべて `init.lua` のアクションの中で動かす。`rex.exec` は `~/.zshrc` を読まないため、aqua の `ghq` が見つかるよう PATH を渡す。`rex.ui.pick` はキーかコマンドパレットから動かしたアクションの中でしか使えず、CLI から呼んでも一覧は出ない
+- セッションはリポジトリごとに分ける。`Ctrl-t` → `T`（コマンドパレットでは「Open Repository…」）で、ghq のリポジトリを Rex の選択画面（`rex.ui.pick`）に出し（`-worktrees/` は除く）、リポジトリ名と同じラベルのセッションがあればそこへ移り、なければ `session.create` で作って移る。すべて `init.lua` のアクションの中で動かす。`rex.exec` は `~/.zshrc` を読まないため、aqua の `ghq` が見つかるよう PATH を渡す。`rex.ui.pick` はキーかコマンドパレットから動かしたアクションの中でしか使えず、CLI から呼んでも一覧は出ない
 - Rex を Claude Code と Codex から操作する skill は `config/agents/skills/rex/` に置く。`rex skill setup` は `~/.claude/skills` と `~/.claude/settings.json` に書き込もうとするが、どちらも Nix store へのリンクで書き込めないため使わない。skill は Rex の CLI が出す手引きを読ませるだけの短いもので、手引きは Rex を更新すると新しくなる。Rex の環境をセッションの始めに伝える hook は `config/.claude/settings.json` の `SessionStart` に書く
 
 ### 日本語入力（macSKK）
@@ -82,7 +78,7 @@ make brew
 - 辞書は nixpkgs の `skkDictionaries.l`（`SKK-JISYO.L`）と、Mozc のオープンソース版の辞書から生成する `SKK-JISYO.mozc` の 2 つ。`SKK-JISYO.L` は「深掘り」のような新しめの口語が弱いため Mozc で補う。`nix/programs/macskk/mozc2skk.py` が Mozc の読みと表記を macSKK が読める辞書の形式に変換し、候補は Mozc のコストが低い順に並べる。表記の末尾のひらがなが読みの末尾と一致すれば、送りありの見出し（`深掘り` → `ふかぼr /深掘/`）も作る。読みをカタカナにしただけの候補は `q` で出せるので除く。macSKK の辞書の文字コードの既定に合わせて EUC-JP で書き出し、EUC-JP で表せない候補は捨てる
 - コンテナは macSKK の初回起動時に macOS が作るため、無ければコピーを飛ばす。`make brew` → ログアウト・ログイン → 入力ソースに追加 → `make nix` の順で入れる。辞書は置いただけでは有効にならないので、macSKK の設定画面で一度有効にする。候補は設定画面の辞書の並び順で上にある辞書から出る
 - macOS はほかのアプリのコンテナへのターミナルからの書き込みを拒否するため、ターミナルにフルディスクアクセスが無いとコピーは失敗する。失敗しても activation は止めず警告だけ出すので、その場合は Finder で辞書フォルダにコピーする
-- WezTerm は初期設定だと Ctrl 付きのキーを日本語入力に渡さず、`Ctrl-j` が Claude Code などに取られてひらがなモードに戻れない。`macos_forward_to_ime_modifier_mask` に `CTRL` を足して macSKK に先に渡す。zsh で `Ctrl-j` に割り当てていた `select_worktree` は `Ctrl-s` に移し、`Ctrl-s` で端末の出力が止まらないよう `no_flow_control` にしている
+- zsh の `select_worktree` は `Ctrl-s` に割り当て、端末の出力が止まらないよう `no_flow_control` にしている
 
 ### キーボード（Keychron K7 Max）
 
@@ -105,8 +101,7 @@ make brew
 - Claude Code の MCP サーバーは `config/.claude/mcp.json` に定義し、`make claude-code` が `claude mcp add` に流し込む
 - セッション内の diff サイドバーは使わないため、`~/.claude.json` の `diffSidebarOpen` を `false` にして無効化している。`~/.claude.json` は Claude Code 自身が書き戻すので、`nix/programs/claude-code.nix` の `home.activation` でこのキーだけを書き換える
 - Claude Code 2.1.334 から 1M コンテキストのモデルでも約 400K で自動 compact が走るようになったため、`config/.claude/settings.json` の `env` で `CLAUDE_CODE_AUTO_COMPACT_WINDOW` を `1000000` にして 1M に戻している。この環境変数は `/autocompact` やモデルごとの設定より優先される
-- 応答完了（Stop）と入力待ち（Notification）の hook で `config/.claude/notify.sh` が terminal-notifier で macOS 通知を出す。応答完了の本文には最後の応答（`last_assistant_message`）の先頭 100 文字を使う。tmux 内で動いていれば、サブタイトルに tmux セッション名を出し、通知をクリックすると WezTerm が前面に出て通知元の pane に切り替わる。`claude agents` のバックグラウンドセッションは daemon 配下で動き `TMUX_PANE` を持たないため、`cwd` かその親ディレクトリで開いている pane を遷移先にする。claude が動いている pane をパスの近さより優先する。親ディレクトリの pane の `claude agents` からセッションを操作しているときに、同じリポジトリを開いた別の pane へ飛ばないようにするため。`cwd` が ghq 配下の symlink の実体（Obsidian vault 内のリポジトリなど）なら、ghq 側のパスでも pane を探す。環境変数 `CLAUDE_NTFY_TOPIC` があれば ntfy.sh にも送る。有効にするには 1Password にトピック名を保存して `config/secrets.json` に参照を足し、`make secrets` を実行する。トピック名を知っていれば誰でも購読できるため、推測されにくい文字列にする
-- Hunk はセッションを閉じるとコメントが消えるため、拡張 `config/.config/hunk/extensions/notes-backup.ts` が `note_changed` イベントを受けるたびに、そのセッションのコメント全件を `~/.local/state/hunk/notes/<起動時刻>-<リポジトリ名>.json` に書き出す。拡張から引けるファイルの識別子は内容のハッシュのみのため、ファイルパスは Hunk の画面で書いたコメント（`note_created`）にだけ付く
+- 応答完了（Stop）と入力待ち（Notification）の hook で `config/.claude/notify.sh` が terminal-notifier で macOS 通知を出す。応答完了の本文には最後の応答（`last_assistant_message`）の先頭 100 文字を使う。tmux 内で動いていれば、サブタイトルに tmux セッション名を出し、通知をクリックすると通知元の pane に切り替わる。`claude agents` のバックグラウンドセッションは daemon 配下で動き `TMUX_PANE` を持たないため、`cwd` かその親ディレクトリで開いている pane を遷移先にする。claude が動いている pane をパスの近さより優先する。親ディレクトリの pane の `claude agents` からセッションを操作しているときに、同じリポジトリを開いた別の pane へ飛ばないようにするため。`cwd` が ghq 配下の symlink の実体（Obsidian vault 内のリポジトリなど）なら、ghq 側のパスでも pane を探す。環境変数 `CLAUDE_NTFY_TOPIC` があれば ntfy.sh にも送る。有効にするには 1Password にトピック名を保存して `config/secrets.json` に参照を足し、`make secrets` を実行する。トピック名を知っていれば誰でも購読できるため、推測されにくい文字列にする
 
 ### 導入していないツール
 
