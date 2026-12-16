@@ -6,9 +6,14 @@ nix:
 brew:
 	brew bundle --file=Brewfile
 
+.PHONY: obsidian
+obsidian:
+	./obsidian.sh
+
 .PHONY: test
 test:
 	bash bootstrap_test.sh
+	bash obsidian_test.sh
 	bash tests/config_test.sh
 	bash config/.claude/statusline_test.sh
 	bash config/.claude/notify_test.sh
