@@ -9,7 +9,6 @@ cask "claude"
 cask "discord"
 cask "figma"
 cask "font-hack-nerd-font"
-cask "google-chrome"
 cask "karabiner-elements"
 cask "macskk"
 cask "meetingbar"
@@ -18,8 +17,12 @@ cask "raindropio"
 cask "raycast"
 cask "rex-app"
 cask "shottr"
-cask "slack"
 cask "postgres-app"
+
+unless File.exist?("/usr/local/jamf/bin/jamf")
+  cask "google-chrome"
+  cask "slack"
+end
 
 brew "googleworkspace-cli"
 
