@@ -9,6 +9,7 @@ let
     "${pkgs.skkDictionaries.l}/share/skk/SKK-JISYO.L"
     "${skkJisyoMozc}/share/skk/SKK-JISYO.mozc"
   ];
+  privateDictionary = "${config.home.homeDirectory}/ghq/github.com/sora-ichigo/skk-dict/SKK-JISYO.private";
 in
 {
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
@@ -16,14 +17,29 @@ in
       container="${config.home.homeDirectory}/Library/Containers/net.mtgto.inputmethod.macSKK/Data"
       if [ -d "$container" ]; then
         dir="$container/Documents/Dictionaries"
-        for src in ${lib.escapeShellArgs dictionaries}; do
-          dst="$dir/$(basename "$src")"
-          if ! cmp -s "$src" "$dst" 2>/dev/null; then
-            if ! run install -d "$dir" 2>/dev/null || ! run install -m 644 "$src" "$dst" 2>/dev/null; then
-              warnEcho "Could not write to the macSKK container. Grant Full Disk Access to your terminal, or copy $src into $dir from Finder."
+        installDictionary() {
+          dst="$dir/$(basename "$1")"
+          if ! cmp -s "$1" "$dst" 2>/dev/null; then
+            if ! run install -d "$dir" 2>/dev/null || ! run install -m 644 "$1" "$dst" 2>/dev/null; then
+              warnEcho "Could not write to the macSKK container. Grant Full Disk Access to your terminal, or copy $1 into $dir from Finder."
             fi
           fi
+        }
+        for src in ${lib.escapeShellArgs dictionaries}; do
+          installDictionary "$src"
         done
+        private=${lib.escapeShellArg privateDictionary}
+        if [ -f "$private" ]; then
+          converted="${config.xdg.cacheHome}/macskk/$(basename "$private")"
+          run install -d "$(dirname "$converted")"
+          if /usr/bin/iconv -f UTF-8 -t EUC-JP "$private" > "$converted"; then
+            installDictionary "$converted"
+          else
+            warnEcho "Could not convert $private to EUC-JP"
+          fi
+        else
+          verboseEcho "Private SKK dictionary not found; skipping"
+        fi
       else
         verboseEcho "macSKK container not found; skipping dictionary install"
       fi
