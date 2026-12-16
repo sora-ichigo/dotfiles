@@ -5,7 +5,7 @@
 
   targets.darwin.defaults."com.superlogical.rex" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     "Workspace.activityGrouping" = "priority";
-    "Workspace.appearance" = "system";
+    "Workspace.appearance" = "dark";
     "Workspace.experiments.usesNewQuickSwitcher" = true;
     "Workspace.interfaceStyle" = "blendTheme";
     "Workspace.lightThemeID" = "merino-light";
