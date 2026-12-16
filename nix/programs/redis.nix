@@ -16,6 +16,8 @@ let
   '';
 in
 {
+  home.packages = [ pkgs.redis ];
+
   home.activation.redisDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run mkdir -p ${dataDir} ${logDir}
   '';

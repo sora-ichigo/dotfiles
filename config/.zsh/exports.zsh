@@ -34,22 +34,22 @@ export PATH=$PATH:$HOME/.pub-cache/bin
 if (/usr/libexec/java_home > /dev/null 2>&1); then
   export JAVA_HOME=$(/usr/libexec/java_home)
 fi
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
 # Haskell
-[ -f "/Users/ichigo/.ghcup/env" ] && source "/Users/ichigo/.ghcup/env" # ghcup-env
+if [ -f "$HOME/.ghcup/env" ]; then
+  source "$HOME/.ghcup/env"
+fi
 
 # Deno
-export PATH="/Users/ichigo/.deno/bin:$PATH"
+if [ -d "$HOME/.deno/bin" ]; then
+  export PATH="$HOME/.deno/bin:$PATH"
+fi
 
 # postgresql (Postgres.app)
 export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
 
 # direnv
 eval "$(direnv hook zsh)"
-
-# openssl
-export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
 
 # bat
 export BAT_THEME="Solarized (light)"
@@ -58,17 +58,15 @@ export BAT_THEME="Solarized (light)"
 export LG_CONFIG_FILE=$HOME/.config/lazygit/config.yml
 
 # google-cloud-sdk
-export PATH=$HOME/google-cloud-sdk/bin:$PATH
-if [ -f '/Users/ichigo/google-cloud-sdk/path.zsh.inc' ]; then
-  . '/Users/ichigo/google-cloud-sdk/path.zsh.inc';
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then
+  source "$HOME/google-cloud-sdk/path.zsh.inc"
+elif [ -d "$HOME/google-cloud-sdk/bin" ]; then
+  export PATH="$HOME/google-cloud-sdk/bin:$PATH"
 fi
 
 # https://stackoverflow.com/questions/52671926/rails-may-have-been-in-progress-in-another-thread-when-fork-was-called
 export DISABLE_SPRING=true
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-
-# gnu-sed
-export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 
 # Android SDK
 export ANDROID_HOME=$HOME/Library/Android/sdk

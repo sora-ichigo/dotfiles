@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -15,6 +15,7 @@
     ./programs/codex.nix
     ./programs/rex.nix
     ./programs/aerospace.nix
+    ./programs/karabiner.nix
     ./programs/git-worktree-runner.nix
     ./programs/lazygit.nix
     ./programs/redis.nix
@@ -47,7 +48,6 @@
     zoxide
     awscli2
     libpq
-    redis
     uv
     google-cloud-sdk
     cloudflared
@@ -56,7 +56,5 @@
     docker
     docker-compose
     colima
-
-  ] ++ lib.optional (!pkgs.stdenv.hostPlatform.isDarwin) pkgs.ghq
-    ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.terminal-notifier) pkgs.terminal-notifier;
+  ] ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.terminal-notifier) pkgs.terminal-notifier;
 }
