@@ -23,6 +23,7 @@
     ./programs/ghq.nix
     ./programs/obsidian.nix
     ./programs/menubar.nix
+    ./programs/keyboard.nix
     ./programs/sketchybar.nix
     ./programs/macskk.nix
   ];
