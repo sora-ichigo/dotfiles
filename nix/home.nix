@@ -48,7 +48,6 @@
     awscli2
     libpq
     redis
-    ghq
     uv
     google-cloud-sdk
     cloudflared
@@ -58,5 +57,6 @@
     docker-compose
     colima
 
-  ] ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.terminal-notifier) pkgs.terminal-notifier;
+  ] ++ lib.optional (!pkgs.stdenv.hostPlatform.isDarwin) pkgs.ghq
+    ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.terminal-notifier) pkgs.terminal-notifier;
 }

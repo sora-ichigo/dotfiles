@@ -11,7 +11,7 @@ rex.bind("ctrl+t>z", "pane.zoom")
 rex.bind("ctrl+t>[", "pane.copy_mode.enter")
 
 local home = os.getenv("HOME")
-local path = home .. "/.local/share/aquaproj-aqua/bin:/opt/homebrew/bin:/usr/bin:/bin"
+local path = "/opt/homebrew/bin:/usr/local/bin:" .. home .. "/.local/share/aquaproj-aqua/bin:/usr/bin:/bin"
 
 local function repositories()
   local result = rex.exec({ "ghq", "list", "-p" }, { env = { PATH = path } })

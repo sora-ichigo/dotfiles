@@ -24,6 +24,8 @@ cask "postgres-app"
 brew "googleworkspace-cli"
 
 brew "aqua"
+brew "gh"
+brew "ghq"
 brew "git"
 brew "libyaml"
 brew "xcodes"
