@@ -24,8 +24,6 @@ unless File.exist?("/usr/local/jamf/bin/jamf")
   cask "slack"
 end
 
-brew "googleworkspace-cli"
-
 brew "aqua"
 brew "gh"
 brew "ghq"
