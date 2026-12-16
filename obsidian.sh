@@ -5,7 +5,7 @@ root=${OBSIDIAN_ROOT:-$HOME/.obsidian}
 remote_base=${OBSIDIAN_REMOTE_BASE:-ssh://git@github.com/sora-ichigo}
 config=${OBSIDIAN_CONFIG:-$HOME/Library/Application Support/obsidian/obsidian.json}
 
-for repo in memo personal wantedly; do
+for repo in memo personal; do
   dir=$root/$repo
   if git -C "$dir" rev-parse --verify -q HEAD >/dev/null 2>&1; then
     printf '%s: 取得済み\n' "$repo"
