@@ -32,6 +32,7 @@ make brew
 - CLI tools: add to `home.packages` in `nix/home.nix`
 - Programs with configuration: create `nix/programs/<tool>.nix` and import it in `nix/home.nix`
 - GUI apps: add a `cask` to `Brewfile`
+- 会社の PC では Google Chrome と Slack を jamf が入れる。brew が取り込もうとすると macOS のアプリ管理の保護で失敗するため、`Brewfile` では jamf（`/usr/local/jamf/bin/jamf`）がある PC ではこの 2 つを入れない
 
 ### Configuration Files Management
 
