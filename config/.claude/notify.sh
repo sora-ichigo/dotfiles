@@ -35,8 +35,4 @@ fi
 
 terminal-notifier "${args[@]}" >/dev/null 2>&1
 
-if [ -n "${CLAUDE_NTFY_TOPIC:-}" ]; then
-  curl -fsS -m 5 -H "Title: $title" -d "$message" "https://ntfy.sh/$CLAUDE_NTFY_TOPIC" >/dev/null 2>&1
-fi
-
 exit 0

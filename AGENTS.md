@@ -107,7 +107,7 @@ make brew
 - Claude Code の MCP サーバーは `config/.claude/mcp.json` に定義し、`make claude-code` が `claude mcp add` に流し込む
 - セッション内の diff サイドバーは使わないため、`~/.claude.json` の `diffSidebarOpen` を `false` にして無効化している。`~/.claude.json` は Claude Code 自身が書き戻すので、`nix/programs/claude-code.nix` の `home.activation` でこのキーだけを書き換える
 - Claude Code 2.1.334 から 1M コンテキストのモデルでも約 400K で自動 compact が走るようになったため、`config/.claude/settings.json` の `env` で `CLAUDE_CODE_AUTO_COMPACT_WINDOW` を `1000000` にして 1M に戻している。この環境変数は `/autocompact` やモデルごとの設定より優先される
-- 応答完了（Stop）と入力待ち（Notification）の hook で `config/.claude/notify.sh` が terminal-notifier で macOS 通知を出す。応答完了の本文には最後の応答（`last_assistant_message`）の先頭 100 文字を使う。tmux 内で動いていれば、サブタイトルに tmux セッション名を出し、通知をクリックすると通知元の pane に切り替わる。`claude agents` のバックグラウンドセッションは daemon 配下で動き `TMUX_PANE` を持たないため、`cwd` かその親ディレクトリで開いている pane を遷移先にする。claude が動いている pane をパスの近さより優先する。親ディレクトリの pane の `claude agents` からセッションを操作しているときに、同じリポジトリを開いた別の pane へ飛ばないようにするため。`cwd` が ghq 配下の symlink の実体（Obsidian vault 内のリポジトリなど）なら、ghq 側のパスでも pane を探す。環境変数 `CLAUDE_NTFY_TOPIC` があれば ntfy.sh にも送る。有効にするには 1Password にトピック名を保存して `config/secrets.json` に参照を足し、`make secrets` を実行する。トピック名を知っていれば誰でも購読できるため、推測されにくい文字列にする
+- 応答完了（Stop）と入力待ち（Notification）の hook で `config/.claude/notify.sh` が terminal-notifier で macOS 通知を出す。応答完了の本文には最後の応答（`last_assistant_message`）の先頭 100 文字を使う。tmux 内で動いていれば、サブタイトルに tmux セッション名を出し、通知をクリックすると通知元の pane に切り替わる。`claude agents` のバックグラウンドセッションは daemon 配下で動き `TMUX_PANE` を持たないため、`cwd` かその親ディレクトリで開いている pane を遷移先にする。claude が動いている pane をパスの近さより優先する。親ディレクトリの pane の `claude agents` からセッションを操作しているときに、同じリポジトリを開いた別の pane へ飛ばないようにするため。`cwd` が ghq 配下の symlink の実体（Obsidian vault 内のリポジトリなど）なら、ghq 側のパスでも pane を探す。
 
 ### 導入していないツール
 
