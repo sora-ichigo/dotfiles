@@ -4,8 +4,11 @@ export EDITOR=nvim
 export TERM=xterm-256color
 
 if [ $(uname) = "Darwin" ]; then
-  # homebrew
-  eval $(/opt/homebrew/bin/brew shellenv)
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [ -x /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
 fi
 
 export PATH=$PATH:$HOME/.bin
