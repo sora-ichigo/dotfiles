@@ -31,6 +31,7 @@ make nix          # Install Nix packages and apply Home Manager configuration
 PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" make brew
 make secrets      # Generate ~/.secrets from 1Password references
 make claude-code  # Set up Claude Code plugins and MCP servers
+make obsidian     # Fetch Obsidian vaults and register them in Obsidian (quit Obsidian first)
 ```
 
 macOS の Git・GitHub CLI・ghq は Homebrew で管理する。Redis は Home Manager がパッケージと launchd の起動設定を管理する。
@@ -41,6 +42,7 @@ macOS の Git・GitHub CLI・ghq は Homebrew で管理する。Redis は Home M
 .
 ├── bootstrap.sh           # Prepare Homebrew and GitHub SSH access, then fetch dotfiles with ghq
 ├── install.sh              # Setup script for Nix and Home Manager
+├── obsidian.sh             # Fetch Obsidian vaults into ~/.obsidian and register them in Obsidian
 ├── config/                 # Application configuration files (symlinked to $HOME)
 ├── nix/                    # Nix flake and Home Manager configuration
 │   ├── flake.nix          # Nix flake definition
