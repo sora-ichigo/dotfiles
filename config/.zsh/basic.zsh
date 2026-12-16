@@ -7,7 +7,6 @@ setopt glob_dots
 
 # cd
 setopt auto_cd
-chpwd() { ls -l -a }
 
 # history
 HISTFILE=~/.zsh_history
