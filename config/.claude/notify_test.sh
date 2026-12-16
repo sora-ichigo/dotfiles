@@ -8,7 +8,7 @@ WORKDIR=$(cd "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$WORKDIR"' EXIT
 
 mkdir -p "$WORKDIR/bin"
-for cmd in terminal-notifier curl tmux; do
+for cmd in terminal-notifier tmux; do
   cat >"$WORKDIR/bin/$cmd" <<EOF
 #!/usr/bin/env bash
 printf '%s\n' "\$@" >"$WORKDIR/$cmd.log"
@@ -35,7 +35,7 @@ FAIL=0
 
 run() {
   rm -f "$WORKDIR"/*.log
-  printf '%s' "$1" | GHQ_ROOT="$WORKDIR/ghq" PATH="$WORKDIR/bin:$PATH" CLAUDE_NTFY_TOPIC="${2:-}" TMUX_PANE="${3:-}" FAKE_PANES="${4:-}" bash "$NOTIFY"
+  printf '%s' "$1" | GHQ_ROOT="$WORKDIR/ghq" PATH="$WORKDIR/bin:$PATH" TMUX_PANE="${3:-}" FAKE_PANES="${4:-}" bash "$NOTIFY"
 }
 
 log() {
@@ -78,7 +78,6 @@ echo "Stop"
 run '{"hook_event_name":"Stop","cwd":"/Users/me/ghq/github.com/foo/bar"}'
 assert_contains "タイトルにプロジェクト名を含む" "$(log terminal-notifier)" "Claude Code (bar)"
 assert_contains "完了メッセージを通知する" "$(log terminal-notifier)" "応答が完了しました"
-assert_empty "トピック未設定なら ntfy に送らない" "$(log curl)"
 run '{"hook_event_name":"Stop","cwd":"/tmp/bar","last_assistant_message":"テストを追加しました。\n\n**次は** `make test` です"}'
 assert_contains "最後の応答を改行をまとめて通知する" "$(log terminal-notifier)" "テストを追加しました。 次は make test です"
 long=$(printf 'あ%.0s' $(seq 1 300))
@@ -115,12 +114,6 @@ ln -s "$WORKDIR/vault/perf" "$WORKDIR/store/perf"
 ln -s "$WORKDIR/store/perf" "$WORKDIR/ghq/github.com/me/perf"
 run "{\"hook_event_name\":\"Stop\",\"cwd\":\"$WORKDIR/vault/perf/sub\"}" "" "" "%7\t$WORKDIR/ghq/github.com/me\t2.1.285\n%8\t$WORKDIR/ghq/github.com/other\t2.1.285\n"
 assert_contains "cwd が ghq 配下の symlink の実体なら ghq 側のパスで pane を探す" "$(log terminal-notifier)" "switch-client -t %7"
-
-echo "ntfy"
-run '{"hook_event_name":"Stop","cwd":"/tmp/qux"}' "secret-topic"
-assert_contains "トピック宛てに送る" "$(log curl)" "https://ntfy.sh/secret-topic"
-assert_contains "本文にメッセージを含む" "$(log curl)" "応答が完了しました"
-assert_contains "タイトルヘッダを付ける" "$(log curl)" "Title: Claude Code (qux)"
 
 echo
 echo "pass: $PASS, fail: $FAIL"

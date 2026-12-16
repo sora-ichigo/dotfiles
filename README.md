@@ -29,7 +29,6 @@ rm -f "$bootstrap"
 cd ~/ghq/github.com/sora-ichigo/dotfiles
 make nix          # Install Nix packages and apply Home Manager configuration
 PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" make brew
-make secrets      # Generate ~/.secrets from 1Password references
 make claude-code  # Set up Claude Code plugins and MCP servers
 ```
 
