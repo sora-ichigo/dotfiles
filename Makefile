@@ -9,6 +9,7 @@ brew:
 .PHONY: test
 test:
 	bash bootstrap_test.sh
+	bash tests/config_test.sh
 	bash config/.claude/statusline_test.sh
 	bash config/.claude/notify_test.sh
 	bash config/.config/sketchybar/plugins/aerospace_test.sh

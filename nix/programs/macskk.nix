@@ -11,7 +11,7 @@ let
   ];
 in
 {
-  config = lib.mkIf pkgs.stdenv.isDarwin {
+  config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     home.activation.macskkDictionaries = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       container="${config.home.homeDirectory}/Library/Containers/net.mtgto.inputmethod.macSKK/Data"
       if [ -d "$container" ]; then

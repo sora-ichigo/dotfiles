@@ -1,22 +1,19 @@
-# gh
-eval "$(gh completion -s zsh)"
-
-# gcloud
-if [ -f '/Users/ichigo/google-cloud-sdk/completion.zsh.inc' ]; then
-  . '/Users/ichigo/google-cloud-sdk/completion.zsh.inc';
+if command -v gh >/dev/null; then
+  eval "$(gh completion -s zsh)"
 fi
 
-# terraform
-if [ $(uname) = "Darwin" ]; then
-  complete -o nospace -C /opt/homebrew/Cellar/tfenv/2.2.2/versions/1.0.9/terraform terraform
-  fpath=(/usr/local/share/zsh-completions $fpath)
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then
+  source "$HOME/google-cloud-sdk/completion.zsh.inc"
 fi
 
-# gh
-eval "$(gh completion -s zsh)"
+if terraform_bin=$(command -v terraform); then
+  complete -o nospace -C "$terraform_bin" terraform
+fi
 
-# dart
-[[ -f /Users/ichigo/.dart-cli-completion/zsh-config.zsh ]] && . /Users/ichigo/.dart-cli-completion/zsh-config.zsh || true
+if [ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]; then
+  source "$HOME/.dart-cli-completion/zsh-config.zsh"
+fi
 
-# mise
-eval "$(mise completion zsh)"
+if command -v mise >/dev/null; then
+  eval "$(mise completion zsh)"
+fi

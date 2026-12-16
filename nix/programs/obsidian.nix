@@ -1,7 +1,7 @@
-{ config, lib, ... }:
+{ config, dotfilesDirectory, lib, ... }:
 
 let
-  shared = "${config.home.homeDirectory}/ghq/github.com/sora-ichigo/dotfiles/config/obsidian";
+  shared = "${dotfilesDirectory}/config/obsidian";
   vaults = [ "memo" "personal" ];
   sharedConfigs = [
     "snippets"

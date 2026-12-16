@@ -11,28 +11,21 @@
 
   outputs = { nixpkgs, home-manager, ... }:
     let
-      mkHomeConfiguration = { system, username }:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-          isDarwin = builtins.match ".*-darwin" system != null;
-          homeDirectory = if isDarwin then "/Users/${username}" else "/home/${username}";
-        in
-        home-manager.lib.homeManagerConfiguration {
-          inherit pkgs;
-          modules = [
-            ./home.nix
-            {
-              home.username = username;
-              home.homeDirectory = homeDirectory;
-            }
-          ];
-        };
+      username = builtins.getEnv "USER";
+      homeDirectory = builtins.getEnv "HOME";
+      checkout = builtins.getEnv "DOTFILES_DIR";
+      dotfilesDirectory =
+        if checkout != "" then checkout
+        else "${homeDirectory}/ghq/github.com/sora-ichigo/dotfiles";
     in
     {
-      # 実際に使う設定（nix-setup で @USERNAME@ と @SYSTEM@ を置換）
-      homeConfigurations."default" = mkHomeConfiguration {
-        system = "@SYSTEM@";
-        username = "@USERNAME@";
+      homeConfigurations.default = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
+        extraSpecialArgs = { inherit dotfilesDirectory; };
+        modules = [
+          ./home.nix
+          { home = { inherit username homeDirectory; }; }
+        ];
       };
     };
 }

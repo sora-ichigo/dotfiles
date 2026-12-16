@@ -38,6 +38,8 @@ make brew
 - Place application config files in `config/` directory matching the target location structure
 - Files in `config/` are symlinked to `$HOME/` by Home Manager or manually
 - For Nix-managed programs, prefer using Home Manager's native configuration options
+- `make nix` は実行時の `HOME` と `USER` を Home Manager に渡し、実ファイルへのリンクは実行した dotfiles のパスを使う
+- Neovim の `~/.config/nvim` は `config/.config/nvim/` を指す。lazy.nvim の初回インストールや更新で `lazy-lock.json` が書き戻される
 - ghq の root 外に実体を置く必要があるリポジトリ（Obsidian の vault など）は、`nix/programs/ghq.nix` で `mkOutOfStoreSymlink` を使い、ghq 側のパスから実体へのシンボリックリンクを張る
 - ツール自身が設定ファイルに書き戻す場合は、Nix store へのリンク（`home.file` の通常の `source`・`text`）を使わない。読み取り専用のため書き込みが失敗する。dotfiles の中の実ファイルをそのまま書き換えてよいなら `mkOutOfStoreSymlink` でリンクする。ツールが書き込む区画を dotfiles に入れたくないなら、`home.activation` で書き込み可能な実ファイルとしてコピーし、ツールが書き込む区画だけ引き継ぐ
 - `mkOutOfStoreSymlink` でフォルダごと張っていたリンクを、中のファイルやフォルダごとのリンクに分けるときは、`make nix` の前に古いフォルダのリンクを外して空のフォルダを作っておく。古いリンクが残っていると、Home Manager はそれをたどって dotfiles の中に新しいリンクを張り、本物のファイルを `*.backup` に退避してしまう
@@ -68,6 +70,7 @@ make brew
 ### Rex
 
 - Superlogical の Rex（libghostty ベースのターミナル）を `Brewfile` の cask `rex-app` で入れる。設定は `config/.config/rex/init.lua`（Lua）を `nix/programs/rex.nix` で `~/.config/rex/init.lua` にリンクする。Rex は設定ファイルの変更を監視しないため、`home.activation` で `rex config reload` を呼ぶ
+- UI の外観、テーマ、ペイン、サイドバー、タブの設定は `nix/programs/rex.nix` で macOS の設定として適用する。起動中に適用した外観は Rex アプリを起動し直すと読み込まれる
 - ペインの分割と移動は tmux と同じキーにする。prefix の `Ctrl-t` に続けて、`v`・`|` で左右、`-` で上下に分割し、`h`・`j`・`k`・`l` で移動し、`z` でペインを一時的に最大化し（もう一度押すと戻る）、`c` で新しいタブを開き、`L` で直前に見ていた場所に戻り（`client.navigate.back`）、`[` で copy mode に入る（`pane.copy_mode.enter`）。Rex の中で tmux を動かすと prefix を Rex が先に取るため、Rex では tmux を使わない。`|` は `Shift-\` と書く（`|` のままだと読み込みエラーになる）。書き換えたら `rex config check <path>` で確かめる
 - セッションはリポジトリごとに分ける。`Ctrl-t` → `T`（コマンドパレットでは「Open Repository…」）で、ghq のリポジトリを Rex の選択画面（`rex.ui.pick`）に出し（`-worktrees/` は除く）、リポジトリ名と同じラベルのセッションがあればそこへ移り、なければ `session.create` で作って移る。すべて `init.lua` のアクションの中で動かす。`rex.exec` は `~/.zshrc` を読まないため、Homebrew の `ghq` を優先する PATH を渡す。`rex.ui.pick` はキーかコマンドパレットから動かしたアクションの中でしか使えず、CLI から呼んでも一覧は出ない
 - Rex を Claude Code と Codex から操作する skill は `config/agents/skills/rex/` に置く。`rex skill setup` は `~/.claude/skills` と `~/.claude/settings.json` に書き込もうとするが、どちらも Nix store へのリンクで書き込めないため使わない。skill は Rex の CLI が出す手引きを読ませるだけの短いもので、手引きは Rex を更新すると新しくなる。Rex の環境をセッションの始めに伝える hook は `config/.claude/settings.json` の `SessionStart` に書く
@@ -80,7 +83,9 @@ make brew
 - macOS はほかのアプリのコンテナへのターミナルからの書き込みを拒否するため、ターミナルにフルディスクアクセスが無いとコピーは失敗する。失敗しても activation は止めず警告だけ出すので、その場合は Finder で辞書フォルダにコピーする
 - zsh の `select_worktree` は `Ctrl-s` に割り当て、端末の出力が止まらないよう `no_flow_control` にしている
 
-### キーボード（Keychron K7 Max）
+### キーボード（Karabiner-Elements と Keychron K7 Max）
+
+- Karabiner-Elements の設定は `config/.config/karabiner/karabiner.json` を使う。Home Manager でディレクトリごとリンクし、設定画面からの変更を dotfiles に書き戻せるようにする。既存の設定ディレクトリは初回の `make nix` で `~/.config/karabiner.backup` に退避する。自動バックアップと読み込み用のアセットは端末内に置く
 
 - Mac と Galaxy Z Fold の両方で使うため、Karabiner ではなく Keychron Launcher（https://launcher.keychron.com ）でキーボード本体にキーマップを書き込む。Karabiner の設定は内蔵キーボードなど別のキーボード用で、K7 Max は対象にしない（二重に変換されるため）
 - 側面の OS スイッチは、Mac でも Fold でも Mac 側（レイヤー 0）にしておく。接続先を切り替えるたびにスイッチを触らずに済み、キーの位置も変わらない

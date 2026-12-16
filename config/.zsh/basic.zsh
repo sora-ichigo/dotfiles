@@ -28,6 +28,9 @@ DIRSTACKSIZE=100
 bindkey -e
 
 # autoload
+if [ -n "${HOMEBREW_PREFIX:-}" ] && [ -d "$HOMEBREW_PREFIX/share/zsh-completions" ]; then
+  fpath=("$HOMEBREW_PREFIX/share/zsh-completions" "${fpath[@]}")
+fi
 autoload -U compinit
 compinit -u
 autoload -Uz colors
