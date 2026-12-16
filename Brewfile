@@ -20,12 +20,10 @@ cask "rex-app"
 cask "shottr"
 cask "slack"
 cask "postgres-app"
-cask "wezterm"
 
 brew "googleworkspace-cli"
 
 brew "aqua"
-brew "crit"
 brew "git"
 brew "libyaml"
 brew "xcodes"

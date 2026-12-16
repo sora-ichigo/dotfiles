@@ -29,7 +29,7 @@ if [ -n "$tmux" ]; then
     [ -n "$pane" ] && session=$("$tmux" display-message -p -t "$pane" '#S' 2>/dev/null)
   fi
   if [ -n "$session" ]; then
-    args+=(-subtitle "$session" -activate com.github.wez.wezterm -execute "$tmux switch-client -t $pane")
+    args+=(-subtitle "$session" -execute "$tmux switch-client -t $pane")
   fi
 fi
 
