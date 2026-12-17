@@ -2,5 +2,7 @@
 # Brewfile の brew・cask の名前と、nix/home.nix の home.packages のパッケージ名が対象
 # android-tools
 # android-studio
-# google-chrome
-# slack
+# xcodes
+# postgres-app
+# discord
+# figma

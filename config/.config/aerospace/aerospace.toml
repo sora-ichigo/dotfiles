@@ -18,10 +18,6 @@ exec-on-workspace-change = ['/bin/bash', '-c', '$HOME/.nix-profile/bin/sketchyba
 on-focus-changed = ['exec-and-forget $HOME/.nix-profile/bin/sketchybar --trigger aerospace_workspace_change']
 
 [[on-window-detected]]
-    if.app-id = 'com.electron.aqua-voice'
-    run = 'layout floating'
-
-[[on-window-detected]]
     if.app-id = 'com.superlogical.rex'
     run = 'move-node-to-workspace 1'
 
