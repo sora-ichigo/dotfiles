@@ -1,3 +1,11 @@
+ignore_file = File.join(__dir__, "packages.ignore")
+ignored = File.exist?(ignore_file) ? File.readlines(ignore_file, chomp: true).map { |line| line.sub(/#.*/, "").strip }.reject(&:empty?) : []
+%i[brew cask].each do |type|
+  define_singleton_method(type) do |name, options = {}|
+    super(name, options) unless ignored.include?(name) || ignored.include?(name.split("/").last)
+  end
+end
+
 tap "nikitabobko/tap"
 
 cask "1password"
