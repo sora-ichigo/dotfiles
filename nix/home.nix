@@ -52,6 +52,7 @@
     uv
     google-cloud-sdk
     cloudflared
+    android-tools
 
     # Docker (Colima + CLI)
     docker
