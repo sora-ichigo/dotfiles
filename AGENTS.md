@@ -32,8 +32,8 @@ make brew
 - CLI tools: add to `home.packages` in `nix/home.nix`
 - Programs with configuration: create `nix/programs/<tool>.nix` and import it in `nix/home.nix`
 - GUI apps: add a `cask` to `Brewfile`
-- 会社の PC では Google Chrome と Slack を jamf が入れる。brew が取り込もうとすると macOS のアプリ管理の保護で失敗するため、`Brewfile` では jamf（`/usr/local/jamf/bin/jamf`）がある PC ではこの 2 つを入れない
-- 一部の PC でしか使わないパッケージも、構成としてはリポジトリに入れておき、入れない PC では dotfiles 直下の `packages.ignore`（git 管理外）に名前を 1 行に 1 つ書いて外す。`packages.ignore.sample` をコピーして作る。`Brewfile` の `brew`・`cask`（tap 付きの cask は tap を除いた名前でもよい）と、`nix/home.nix` の `home.packages`（`nix/ignore.nix` で絞る）が対象で、`programs.*` が入れるパッケージは対象外。テストは `tests/ignore_test.sh`
+- 一部の PC でしか使わないパッケージも、構成としてはリポジトリに入れておき、入れない PC では dotfiles 直下の `packages.ignore`（git 管理外）に名前を 1 行に 1 つ書いて外す。無ければ `make nix`・`make brew` が `packages.ignore.sample` をコピーして作る。`Brewfile` の `brew`・`cask`（tap 付きの cask は tap を除いた名前でもよい）と、`nix/home.nix` の `home.packages`（`nix/ignore.nix` で絞る）が対象で、`programs.*` が入れるパッケージは対象外。テストは `tests/ignore_test.sh`
+- 会社の PC では Google Chrome と Slack を jamf が入れる。brew が取り込もうとすると macOS のアプリ管理の保護で失敗するため、会社の PC では `packages.ignore` に `google-chrome` と `slack` を書く
 
 ### Configuration Files Management
 

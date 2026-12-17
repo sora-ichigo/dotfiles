@@ -27,10 +27,8 @@ cask "rex-app"
 cask "shottr"
 cask "postgres-app"
 
-unless File.exist?("/usr/local/jamf/bin/jamf")
-  cask "google-chrome"
-  cask "slack"
-end
+cask "google-chrome"
+cask "slack"
 
 brew "aqua"
 brew "gh"

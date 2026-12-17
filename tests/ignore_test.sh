@@ -25,6 +25,9 @@ brew_entries() {
         @entries << name
       end
     end
+    jamf = "/usr/local/jamf/bin/jamf"
+    exist = File.method(:exist?)
+    File.define_singleton_method(:exist?) { |path| path == jamf || exist.call(path) }
     bundle = FakeBundle.new
     bundle.instance_eval(File.read(ARGV[0]), ARGV[0])
     puts bundle.entries
@@ -54,6 +57,8 @@ for name in android-studio nikitabobko/tap/aerospace gh; do
   grep -Fxq "$name" "$workdir/brew-none"
   absent "$name" "$workdir/brew-ignored"
 done
+grep -Fxq google-chrome "$workdir/brew-none"
+grep -Fxq slack "$workdir/brew-none"
 grep -Fxq 1password "$workdir/brew-ignored"
 test "$(wc -l <"$workdir/brew-ignored")" -eq "$(($(wc -l <"$workdir/brew-none") - 3))"
 
@@ -66,3 +71,17 @@ if command -v nix >/dev/null; then
   grep -Fxq ripgrep "$workdir/nix-ignored"
   test "$(wc -l <"$workdir/nix-ignored")" -eq "$(($(wc -l <"$workdir/nix-none") - 1))"
 fi
+
+mkdir -p "$workdir/make/bin"
+cp Makefile packages.ignore.sample "$workdir/make/"
+printf '#!/bin/bash\n' >"$workdir/make/install.sh"
+printf '#!/bin/bash\n' >"$workdir/make/bin/brew"
+chmod +x "$workdir/make/install.sh" "$workdir/make/bin/brew"
+PATH="$workdir/make/bin:$PATH" make -s -C "$workdir/make" brew
+cmp packages.ignore.sample "$workdir/make/packages.ignore"
+printf 'slack\n' >"$workdir/make/packages.ignore"
+make -s -C "$workdir/make" nix
+test "$(cat "$workdir/make/packages.ignore")" = slack
+rm "$workdir/make/packages.ignore"
+make -s -C "$workdir/make" nix
+cmp packages.ignore.sample "$workdir/make/packages.ignore"

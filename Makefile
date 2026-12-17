@@ -1,9 +1,12 @@
+packages.ignore:
+	cp packages.ignore.sample $@
+
 .PHONY: nix
-nix:
+nix: packages.ignore
 	./install.sh
 
 .PHONY: brew
-brew:
+brew: packages.ignore
 	brew bundle --file=Brewfile
 
 .PHONY: obsidian
