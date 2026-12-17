@@ -71,3 +71,17 @@ if command -v nix >/dev/null; then
   grep -Fxq ripgrep "$workdir/nix-ignored"
   test "$(wc -l <"$workdir/nix-ignored")" -eq "$(($(wc -l <"$workdir/nix-none") - 1))"
 fi
+
+mkdir -p "$workdir/make/bin"
+cp Makefile packages.ignore.sample "$workdir/make/"
+printf '#!/bin/bash\n' >"$workdir/make/install.sh"
+printf '#!/bin/bash\n' >"$workdir/make/bin/brew"
+chmod +x "$workdir/make/install.sh" "$workdir/make/bin/brew"
+PATH="$workdir/make/bin:$PATH" make -s -C "$workdir/make" brew
+cmp packages.ignore.sample "$workdir/make/packages.ignore"
+printf 'slack\n' >"$workdir/make/packages.ignore"
+make -s -C "$workdir/make" nix
+test "$(cat "$workdir/make/packages.ignore")" = slack
+rm "$workdir/make/packages.ignore"
+make -s -C "$workdir/make" nix
+cmp packages.ignore.sample "$workdir/make/packages.ignore"

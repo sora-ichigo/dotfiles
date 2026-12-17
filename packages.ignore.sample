@@ -1,4 +1,4 @@
-# この PC で入れないパッケージを 1 行に 1 つ書く。packages.ignore にコピーして使う
+# この PC で入れないパッケージを 1 行に 1 つ書く。packages.ignore が無ければ make nix・make brew がこのファイルをコピーして作る
 # Brewfile の brew・cask の名前と、nix/home.nix の home.packages のパッケージ名が対象
 # android-tools
 # android-studio
