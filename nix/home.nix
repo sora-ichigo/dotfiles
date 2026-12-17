@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, dotfilesDirectory, ... }:
 
 {
   imports = [
@@ -32,7 +32,7 @@
 
   programs.home-manager.enable = true;
 
-  home.packages = with pkgs; [
+  home.packages = import ./ignore.nix { inherit lib; } "${dotfilesDirectory}/packages.ignore" (with pkgs; [
     ripgrep
     fd
     jq
@@ -58,5 +58,5 @@
     docker
     docker-compose
     colima
-  ] ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.terminal-notifier) pkgs.terminal-notifier;
+  ] ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.terminal-notifier) pkgs.terminal-notifier);
 }
