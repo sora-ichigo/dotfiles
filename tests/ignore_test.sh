@@ -25,6 +25,9 @@ brew_entries() {
         @entries << name
       end
     end
+    jamf = "/usr/local/jamf/bin/jamf"
+    exist = File.method(:exist?)
+    File.define_singleton_method(:exist?) { |path| path == jamf || exist.call(path) }
     bundle = FakeBundle.new
     bundle.instance_eval(File.read(ARGV[0]), ARGV[0])
     puts bundle.entries
@@ -54,6 +57,8 @@ for name in android-studio nikitabobko/tap/aerospace gh; do
   grep -Fxq "$name" "$workdir/brew-none"
   absent "$name" "$workdir/brew-ignored"
 done
+grep -Fxq google-chrome "$workdir/brew-none"
+grep -Fxq slack "$workdir/brew-none"
 grep -Fxq 1password "$workdir/brew-ignored"
 test "$(wc -l <"$workdir/brew-ignored")" -eq "$(($(wc -l <"$workdir/brew-none") - 3))"
 
