@@ -23,6 +23,11 @@ return {
       },
       linters = {
         mypy = {
+          condition = function(ctx)
+            local root = vim.fs.root(ctx.filename, { ".venv" })
+            local venv = vim.env.VIRTUAL_ENV or (root and root .. "/.venv")
+            return venv ~= nil and vim.fn.executable(venv .. "/bin/mypy") == 1
+          end,
           cmd = function()
             local venv = os.getenv("VIRTUAL_ENV")
             if venv then
@@ -55,6 +60,6 @@ return {
   },
   {
     "mason-org/mason.nvim",
-    opts = { ensure_installed = { "mypy" } },
+    opts = { PATH = "append", ensure_installed = { "mypy" } },
   },
 }
